@@ -1,0 +1,123 @@
+
+<!DOCTYPE html>
+<html lang="es">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="theme-color" content="#15334B">
+<title>VetSolutions | Calculadoras clínicas</title>
+<style>
+*{box-sizing:border-box}
+body{margin:0;background:#f0f5f6;color:#15334b;font-family:Arial,sans-serif}
+main{max-width:540px;margin:auto;padding:18px}
+header{background:#15334b;color:white;padding:25px;border-radius:20px}
+h1{margin:0;font-size:32px}
+h1 span{color:#50cfba}
+header p{color:#b7e6df;line-height:1.5}
+section{background:white;border-radius:16px;padding:20px;margin-top:16px;box-shadow:0 3px 12px #15334b0a}
+h2{font-size:19px;margin-top:0}
+label{display:block;font-size:14px;margin-top:12px}
+input{width:100%;padding:12px;border:1px solid #c6d8dc;border-radius:9px;font-size:17px;margin-top:6px}
+button{width:100%;background:#008c87;color:white;border:0;border-radius:10px;padding:13px;margin-top:16px;font-size:16px}
+output{display:block;color:#008c87;font-size:25px;font-weight:bold;text-align:center;margin-top:15px}
+small{display:block;color:#607580;line-height:1.5;margin-top:12px}
+footer{text-align:center;padding:25px;font-size:12px;color:#607580}
+</style>
+</head>
+<body>
+<main>
+<header>
+<h1><span>Vet</span>Solutions</h1>
+<p>Calculadoras clínicas veterinarias</p>
+<small style="color:white">Oncología · Versión 1.0</small>
+</header>
+
+<section>
+<h2>01. Índice linfonodal</h2>
+<label>Eje largo (mm)
+<input id="l" type="number" min="0" step="any" inputmode="decimal">
+</label>
+<label>Eje corto (mm)
+<input id="s" type="number" min="0" step="any" inputmode="decimal">
+</label>
+<button onclick="linfonodo()">Calcular índice</button>
+<output id="r1"></output>
+<small>Relación eje corto / eje largo. No determina malignidad por sí sola.</small>
+</section>
+
+<section>
+<h2>02. Volumen tumoral estimado</h2>
+<label>Longitud (mm)
+<input id="a" type="number" step="any" inputmode="decimal">
+</label>
+<label>Ancho (mm)
+<input id="b" type="number" step="any" inputmode="decimal">
+</label>
+<label>Altura (mm)
+<input id="c" type="number" step="any" inputmode="decimal">
+</label>
+<button onclick="volumen()">Calcular volumen</button>
+<output id="r2"></output>
+<small>Estimación mediante modelo elipsoidal: π × longitud × ancho × altura / 6. Menos representativa en masas irregulares.</small>
+</section>
+
+<section>
+<h2>03. Seguimiento oncológico</h2>
+<label>Diámetro de referencia (mm)
+<input id="prev" type="number" step="any" inputmode="decimal">
+</label>
+<label>Diámetro actual (mm)
+<input id="act" type="number" step="any" inputmode="decimal">
+</label>
+<button onclick="seguimiento()">Calcular variación</button>
+<output id="r3"></output>
+<small>Comparar la misma lesión y el mismo eje. No equivale a una clasificación cRECIST.</small>
+</section>
+
+<footer>
+VetSolutions · Uso profesional<br>
+Prototipo pendiente de validación clínica<br>
+WhatsApp 0978768004
+</footer>
+</main>
+<script>
+const el=id=>document.getElementById(id);
+const num=id=>el(id).valueAsNumber;
+const positivo=n=>Number.isFinite(n)&&n>0;
+const mostrar=(id,t)=>el(id).textContent=t;
+const fmt=(n,d)=>n.toLocaleString('es-EC',{
+minimumFractionDigits:d,
+maximumFractionDigits:d
+});
+
+function linfonodo(){
+let l=num('l'),s=num('s');
+if(!positivo(l)||!positivo(s)||s>l){
+mostrar('r1','Revisar medidas');
+return;
+}
+mostrar('r1',fmt(s/l,3));
+}
+
+function volumen(){
+let a=num('a'),b=num('b'),c=num('c');
+if(![a,b,c].every(positivo)){
+mostrar('r2','Revisar medidas');
+return;
+}
+let v=Math.PI*a*b*c/6;
+mostrar('r2',fmt(v/1000,3)+' cm³');
+}
+
+function seguimiento(){
+let p=num('prev'),a=num('act');
+if(!positivo(p)||!positivo(a)){
+mostrar('r3','Revisar medidas');
+return;
+}
+let v=(a-p)/p*100;
+mostrar('r3',(v>0?'+':'')+fmt(v,2)+' %');
+}
+</script>
+</body>
+</html>
