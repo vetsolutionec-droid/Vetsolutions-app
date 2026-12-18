@@ -1,0 +1,24 @@
+{
+  "name": "VetSolutions - Calculadoras clínicas",
+  "short_name": "VetSolutions",
+  "description": "Calculadoras clínicas veterinarias de uso profesional",
+  "id": "./",
+  "start_url": "./index.html",
+  "scope": "./",
+  "display": "standalone",
+  "background_color": "#f0f5f6",
+  "theme_color": "#15334B",
+  "lang": "es",
+  "icons": [
+    {
+      "src": "icon-192.png",
+      "sizes": "192x192",
+      "type": "image/png"
+    },
+    {
+      "src": "icon-512.png",
+      "sizes": "512x512",
+      "type": "image/png"
+    }
+  ]
+}
