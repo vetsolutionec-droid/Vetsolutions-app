@@ -1,27 +1,42 @@
 
 <!DOCTYPE html>
-<html lang="es">
+<html lang="es" translate="no">
 <head>
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <meta name="theme-color" content="#15334B">
-<title>VetSolutions | Calculadoras clínicas</title>
+<title>VetSolutions App</title>
 <style>
 *{box-sizing:border-box}
 body{margin:0;background:#f0f5f6;color:#15334b;font-family:Arial,sans-serif}
 main{max-width:540px;margin:auto;padding:18px}
-header{background:#15334b;color:white;padding:25px;border-radius:20px}
+header{background:#15334b;color:white;padding:26px;border-radius:20px}
 h1{margin:0;font-size:32px}
 h1 span{color:#50cfba}
 header p{color:#b7e6df;line-height:1.5}
-section{background:white;border-radius:16px;padding:20px;margin-top:16px;box-shadow:0 3px 12px #15334b0a}
-h2{font-size:19px;margin-top:0}
-label{display:block;font-size:14px;margin-top:12px}
-input{width:100%;padding:12px;border:1px solid #c6d8dc;border-radius:9px;font-size:17px;margin-top:6px}
-button{width:100%;background:#008c87;color:white;border:0;border-radius:10px;padding:13px;margin-top:16px;font-size:16px}
-output{display:block;color:#008c87;font-size:25px;font-weight:bold;text-align:center;margin-top:15px}
-small{display:block;color:#607580;line-height:1.5;margin-top:12px}
-footer{text-align:center;padding:25px;font-size:12px;color:#607580}
+header small{color:white}
+section{background:white;border-radius:16px;padding:20px;margin-top:16px}
+h2{font-size:21px;margin-top:0}
+h3{font-size:12px;letter-spacing:1px;color:#607580;margin:24px 0 12px}
+label{display:block;font-size:14px;margin-top:15px}
+input{width:100%;padding:14px;border:1px solid #c6d8dc;border-radius:10px;font-size:18px;margin-top:7px}
+button{cursor:pointer;font:inherit}
+.primary{width:100%;background:#008c87;color:white;border:0;border-radius:10px;padding:14px;margin-top:18px}
+.menu{display:flex;align-items:center;gap:14px;width:100%;background:white;color:#15334b;border:1px solid #e2ecee;border-radius:15px;padding:16px;margin-bottom:12px;text-align:left}
+.symbol{display:grid;place-items:center;background:#e0f2ef;color:#008c87;border-radius:12px;width:48px;height:48px;flex-shrink:0}
+.symbol svg{width:27px;height:27px;fill:none;stroke:currentColor;stroke-width:1.8;stroke-linecap:round;stroke-linejoin:round}
+.info{flex:1}
+.info strong{display:block;font-size:16px}
+.info small{margin-top:5px}
+.arrow{font-size:26px;color:#008c87}
+small{display:block;color:#607580;font-size:13px;line-height:1.5;margin-top:12px}
+output{display:block;color:#008c87;font-size:30px;font-weight:bold;text-align:center;margin-top:20px;overflow-wrap:anywhere}
+.actions{display:flex;gap:10px;margin-top:15px}
+.secondary{flex:1;background:#e0f2ef;color:#006b68;border:0;border-radius:10px;padding:12px}
+.back{background:transparent;color:#008c87;border:0;padding:15px 0;font-weight:bold}
+footer{text-align:center;padding:25px;font-size:12px;color:#607580;line-height:1.7}
+[hidden]{display:none!important}
+.menu:disabled{opacity:.65;cursor:default}
 </style>
 </head>
 <body>
@@ -29,48 +44,135 @@ footer{text-align:center;padding:25px;font-size:12px;color:#607580}
 <header>
 <h1><span>Vet</span>Solutions</h1>
 <p>Calculadoras clínicas veterinarias</p>
-<small style="color:white">Oncología · Versión 1.0</small>
+<small>Versión 1.1 · Uso profesional</small>
 </header>
 
-<section>
-<h2>01. Índice linfonodal</h2>
+<div id="inicio">
+<h3>ONCOLOGÍA VETERINARIA</h3>
+
+<button class="menu" onclick="abrir('linfo')">
+<span class="symbol">
+<svg viewBox="0 0 24 24">
+<ellipse cx="12" cy="12" rx="9" ry="5"/>
+<path d="M3 12h18M12 7v10"/>
+</svg>
+</span>
+<span class="info">
+<strong>Índice linfonodal</strong>
+<small>Evaluación morfológica</small>
+</span>
+<span class="arrow">›</span>
+</button>
+
+<button class="menu" onclick="abrir('tumor')">
+<span class="symbol">
+<svg viewBox="0 0 24 24">
+<path d="m12 3 9 5v8l-9 5-9-5V8zM3 8l9 5 9-5M12 13v8"/>
+</svg>
+</span>
+<span class="info">
+<strong>Volumen tumoral</strong>
+<small>Estimación volumétrica</small>
+</span>
+<span class="arrow">›</span>
+</button>
+
+<button class="menu" onclick="abrir('control')">
+<span class="symbol">
+<svg viewBox="0 0 24 24">
+<path d="M3 3v18h18M6 15l5-6 5 3 5-7"/>
+</svg>
+</span>
+<span class="info">
+<strong>Seguimiento oncológico</strong>
+<small>Comparación dimensional</small>
+</span>
+<span class="arrow">›</span>
+</button>
+
+<button class="menu" disabled>
+<span class="symbol">
+<svg viewBox="0 0 24 24">
+<path d="M2 12h5l3-8 4 16 3-8h5"/>
+</svg>
+</span>
+<span class="info">
+<strong>Respuesta terapéutica</strong>
+<small>Próximamente</small>
+</span>
+</button>
+
+<h3>REPRODUCCIÓN VETERINARIA</h3>
+
+<button class="menu" disabled>
+<span class="symbol">
+<svg viewBox="0 0 24 24">
+<rect x="3" y="5" width="18" height="16" rx="2"/>
+<path d="M7 3v4M17 3v4M3 10h18"/>
+</svg>
+</span>
+<span class="info">
+<strong>Calculadora gestacional</strong>
+<small>Próximamente</small>
+</span>
+</button>
+</div>
+
+<div id="regresar" hidden>
+<button class="back" onclick="volver()">← Menú principal</button>
+</div>
+
+<section id="linfo" hidden>
+<h2>Índice linfonodal</h2>
 <label>Eje largo (mm)
 <input id="l" type="number" min="0" step="any" inputmode="decimal">
 </label>
 <label>Eje corto (mm)
 <input id="s" type="number" min="0" step="any" inputmode="decimal">
 </label>
-<button onclick="linfonodo()">Calcular índice</button>
-<output id="r1"></output>
+<button class="primary" onclick="linfonodo()">Calcular índice</button>
+<output id="r1" aria-live="polite"></output>
+<div class="actions">
+<button class="secondary" onclick="copiar('r1')">Copiar</button>
+<button class="secondary" onclick="limpiar('linfo')">Limpiar</button>
+</div>
 <small>Relación eje corto / eje largo. No determina malignidad por sí sola.</small>
 </section>
 
-<section>
-<h2>02. Volumen tumoral estimado</h2>
+<section id="tumor" hidden>
+<h2>Volumen tumoral estimado</h2>
 <label>Longitud (mm)
-<input id="a" type="number" step="any" inputmode="decimal">
+<input id="a" type="number" min="0" step="any" inputmode="decimal">
 </label>
 <label>Ancho (mm)
-<input id="b" type="number" step="any" inputmode="decimal">
+<input id="b" type="number" min="0" step="any" inputmode="decimal">
 </label>
 <label>Altura (mm)
-<input id="c" type="number" step="any" inputmode="decimal">
+<input id="c" type="number" min="0" step="any" inputmode="decimal">
 </label>
-<button onclick="volumen()">Calcular volumen</button>
-<output id="r2"></output>
-<small>Estimación mediante modelo elipsoidal: π × longitud × ancho × altura / 6. Menos representativa en masas irregulares.</small>
+<button class="primary" onclick="volumen()">Calcular volumen</button>
+<output id="r2" aria-live="polite"></output>
+<div class="actions">
+<button class="secondary" onclick="copiar('r2')">Copiar</button>
+<button class="secondary" onclick="limpiar('tumor')">Limpiar</button>
+</div>
+<small>Modelo elipsoidal: π × longitud × ancho × altura / 6. Menos representativo en masas irregulares.</small>
 </section>
 
-<section>
-<h2>03. Seguimiento oncológico</h2>
+<section id="control" hidden>
+<h2>Seguimiento oncológico</h2>
 <label>Diámetro de referencia (mm)
-<input id="prev" type="number" step="any" inputmode="decimal">
+<input id="prev" type="number" min="0" step="any" inputmode="decimal">
 </label>
 <label>Diámetro actual (mm)
-<input id="act" type="number" step="any" inputmode="decimal">
+<input id="act" type="number" min="0" step="any" inputmode="decimal">
 </label>
-<button onclick="seguimiento()">Calcular variación</button>
-<output id="r3"></output>
+<button class="primary" onclick="seguimiento()">Calcular variación</button>
+<output id="r3" aria-live="polite"></output>
+<div class="actions">
+<button class="secondary" onclick="copiar('r3')">Copiar</button>
+<button class="secondary" onclick="limpiar('control')">Limpiar</button>
+</div>
 <small>Comparar la misma lesión y el mismo eje. No equivale a una clasificación cRECIST.</small>
 </section>
 
@@ -80,20 +182,43 @@ Prototipo pendiente de validación clínica<br>
 WhatsApp 0978768004
 </footer>
 </main>
+
 <script>
 const el=id=>document.getElementById(id);
 const num=id=>el(id).valueAsNumber;
 const positivo=n=>Number.isFinite(n)&&n>0;
-const mostrar=(id,t)=>el(id).textContent=t;
 const fmt=(n,d)=>n.toLocaleString('es-EC',{
 minimumFractionDigits:d,
 maximumFractionDigits:d
 });
 
+function mostrar(id,t,valido=true){
+el(id).textContent=t;
+el(id).dataset.valido=valido?'si':'no';
+}
+
+function abrir(id){
+el('inicio').hidden=true;
+el('regresar').hidden=false;
+document.querySelectorAll('section').forEach(s=>{
+s.hidden=s.id!==id;
+});
+window.scrollTo(0,0);
+}
+
+function volver(){
+document.querySelectorAll('section').forEach(s=>{
+s.hidden=true;
+});
+el('inicio').hidden=false;
+el('regresar').hidden=true;
+window.scrollTo(0,0);
+}
+
 function linfonodo(){
 let l=num('l'),s=num('s');
 if(!positivo(l)||!positivo(s)||s>l){
-mostrar('r1','Revisar medidas');
+mostrar('r1','Revisar medidas',false);
 return;
 }
 mostrar('r1',fmt(s/l,3));
@@ -102,22 +227,62 @@ mostrar('r1',fmt(s/l,3));
 function volumen(){
 let a=num('a'),b=num('b'),c=num('c');
 if(![a,b,c].every(positivo)){
-mostrar('r2','Revisar medidas');
+mostrar('r2','Revisar medidas',false);
 return;
 }
-let v=Math.PI*a*b*c/6;
-mostrar('r2',fmt(v/1000,3)+' cm³');
+let v=Math.PI*a*b*c/6000;
+if(!positivo(v)){
+mostrar('r2','Revisar medidas',false);
+return;
+}
+mostrar('r2',fmt(v,3)+' cm³');
 }
 
 function seguimiento(){
 let p=num('prev'),a=num('act');
 if(!positivo(p)||!positivo(a)){
-mostrar('r3','Revisar medidas');
+mostrar('r3','Revisar medidas',false);
 return;
 }
 let v=(a-p)/p*100;
+if(!Number.isFinite(v)){
+mostrar('r3','Revisar medidas',false);
+return;
+}
 mostrar('r3',(v>0?'+':'')+fmt(v,2)+' %');
 }
+
+async function copiar(id){
+let resultado=el(id);
+if(resultado.dataset.valido!=='si'){
+alert('Primero realiza un cálculo válido.');
+return;
+}
+try{
+await navigator.clipboard.writeText(resultado.textContent);
+alert('Resultado copiado');
+}catch(error){
+alert('No se pudo copiar. Selecciona el resultado manualmente.');
+}
+}
+
+function limpiar(id){
+el(id).querySelectorAll('input').forEach(i=>{
+i.value='';
+});
+el(id).querySelectorAll('output').forEach(o=>{
+o.textContent='';
+o.dataset.valido='no';
+});
+}
+
+document.querySelectorAll('section input').forEach(i=>{
+i.addEventListener('input',()=>{
+let o=i.closest('section').querySelector('output');
+o.textContent='';
+o.dataset.valido='no';
+});
+});
 </script>
 </body>
 </html>
