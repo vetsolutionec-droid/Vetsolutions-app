@@ -1,0 +1,464 @@
+<!DOCTYPE html>
+<html lang="es" translate="no">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="theme-color" content="#15334B">
+<title>VetSolutions | Respuesta terapéutica</title>
+
+<style>
+*{box-sizing:border-box}
+body{
+margin:0;
+background:#f0f5f6;
+color:#15334b;
+font-family:Arial,sans-serif
+}
+main{max-width:540px;margin:auto;padding:18px}
+header{
+background:#15334b;
+color:white;
+padding:25px;
+border-radius:20px;
+margin-bottom:20px
+}
+header img{
+display:block;
+width:150px;
+max-width:100%;
+margin:0 auto 20px;
+border-radius:12px
+}
+h1{font-size:32px;margin:0}
+h1 span{color:#50cfba}
+header p{line-height:1.5}
+section{
+background:white;
+padding:22px;
+border-radius:18px;
+margin-top:15px
+}
+h2{font-size:24px}
+label{
+display:block;
+margin-top:16px;
+font-weight:bold
+}
+input,select{
+width:100%;
+padding:12px;
+border:1px solid #ccd6d8;
+border-radius:10px;
+font-size:16px;
+margin-top:8px;
+background:white;
+color:#15334b
+}
+button{
+width:100%;
+padding:15px;
+border:0;
+border-radius:12px;
+background:#008c87;
+color:white;
+font-size:16px;
+font-weight:bold;
+margin-top:15px;
+cursor:pointer
+}
+.secondary{background:#e0f2ef;color:#15334b}
+a{color:#008c87}
+.lesion{
+background:#f0f5f6;
+padding:15px;
+border-radius:12px;
+margin-top:15px
+}
+.grid{
+display:grid;
+grid-template-columns:1fr 1fr;
+gap:10px
+}
+.resultado{
+padding:20px;
+border-radius:12px;
+margin-top:20px;
+line-height:1.7
+}
+.cr{background:#d1fae5;color:#065f46}
+.pr{background:#dbeafe;color:#1e40af}
+.sd{background:#fef3c7;color:#92400e}
+.pd{background:#fee2e2;color:#991b1b}
+.ne{background:#e5e7eb;color:#374151}
+.nota{
+font-size:13px;
+line-height:1.6;
+color:#536873
+}
+footer{
+text-align:center;
+padding:25px;
+font-size:12px;
+color:#536873
+}
+</style>
+</head>
+
+<body>
+<main>
+
+<header>
+<img src="1797388402860.jpg" alt="VetSolutions">
+<h1><span>Vet</span>Solutions</h1>
+<p>Oncología veterinaria</p>
+<small>Versión 1.3 · Prototipo profesional</small>
+</header>
+
+<a href="./index.html">← Volver al menú</a>
+
+<section>
+
+<h2>Respuesta terapéutica</h2>
+
+<p class="nota">
+Evaluación orientativa de tumores sólidos caninos.
+Basada en criterios cRECIST v1.0.
+No aplicable a linfomas ni pacientes felinos.
+</p>
+
+<label>Identificación del paciente</label>
+<input id="paciente" placeholder="Nombre o código">
+
+<label>Fecha de evaluación inicial</label>
+<input type="date" id="fechaInicial">
+
+<label>Fecha de seguimiento</label>
+<input type="date" id="fechaActual">
+
+<label>Método de evaluación</label>
+<select id="metodo">
+<option value="">Seleccionar</option>
+<option value="eco">Ecografía</option>
+<option value="tc">Tomografía</option>
+<option value="rm">Resonancia magnética</option>
+<option value="rx">Radiografía</option>
+<option value="clinica">Medición clínica</option>
+</select>
+
+<label>Mediciones comparables</label>
+<select id="comparables">
+<option value="">Seleccionar</option>
+<option value="si">Sí, misma técnica y plano</option>
+<option value="no">No o no confirmado</option>
+</select>
+
+<label>Número de lesiones diana</label>
+<select id="cantidad" onchange="crearLesiones()">
+<option value="1">1 lesión</option>
+<option value="2">2 lesiones</option>
+<option value="3">3 lesiones</option>
+<option value="4">4 lesiones</option>
+<option value="5">5 lesiones</option>
+</select>
+
+<div id="lesiones"></div>
+
+<label>Nadir previo (mm)</label>
+<input type="number" id="nadir" min="0" step="any"
+placeholder="Menor suma registrada previamente">
+
+<p class="nota">
+Incluya la evaluación inicial al identificar el nadir.
+Si este es el primer seguimiento, introduzca la suma inicial.
+</p>
+
+<label>¿Existen nuevas lesiones tumorales?</label>
+<select id="nuevas">
+<option value="">Seleccionar</option>
+<option value="no">No</option>
+<option value="si">Sí, inequívocas</option>
+<option value="duda">Hallazgos dudosos</option>
+</select>
+
+<label>Estado de lesiones no diana</label>
+<select id="nodiana">
+<option value="">Seleccionar</option>
+<option value="ausentes">Ausentes o desaparecidas</option>
+<option value="persisten">Persistentes sin progresión inequívoca</option>
+<option value="progresion">Progresión inequívoca</option>
+<option value="desconocido">No evaluadas</option>
+</select>
+
+<button onclick="calcular()">Calcular respuesta</button>
+
+<button class="secondary" onclick="location.reload()">
+Nueva evaluación
+</button>
+
+<div id="resultado" hidden></div>
+
+</section>
+
+<section>
+<h3>Referencia científica</h3>
+
+<p class="nota">
+Nguyen SM, Thamm DH, Vail DM, London CA.
+Response evaluation criteria for solid tumours
+in dogs (v1.0).
+Veterinary and Comparative Oncology.
+2015;13(3):176-183.
+DOI: 10.1111/vco.12032.
+</p>
+
+<a href="https://pubmed.ncbi.nlm.nih.gov/23534501/"
+target="_blank" rel="noopener">
+Consultar publicación científica
+</a>
+
+<p class="nota">
+La ecografía requiere especial precaución por
+su variabilidad. Se recomienda mantener el mismo
+operador, equipo y plano de medición.
+Esta herramienta no sustituye la valoración
+del oncólogo veterinario.
+</p>
+</section>
+
+<footer>VetSolutions · Oncología veterinaria</footer>
+
+</main>
+
+<script>
+
+function crearLesiones(){
+
+const cantidad=Number(
+document.getElementById("cantidad").value
+);
+
+const contenedor=document.getElementById("lesiones");
+contenedor.innerHTML="";
+
+for(let i=1;i<=cantidad;i++){
+
+contenedor.innerHTML+=`
+<div class="lesion">
+
+<strong>Lesión ${i}</strong>
+
+<label>Localización</label>
+<input id="local${i}" placeholder="Ej. masa hepática">
+
+<label>Tipo de lesión</label>
+<select id="tipo${i}">
+<option value="masa">Masa sólida - eje largo</option>
+<option value="nodo">Linfonodo - eje corto</option>
+</select>
+
+<div class="grid">
+
+<div>
+<label>Inicial (mm)</label>
+<input type="number" id="inicial${i}"
+min="0" step="any">
+</div>
+
+<div>
+<label>Actual (mm)</label>
+<input type="number" id="actual${i}"
+min="0" step="any">
+</div>
+
+</div>
+</div>
+`;
+
+}
+}
+
+function calcular(){
+
+const cantidad=Number(
+document.getElementById("cantidad").value
+);
+
+const metodo=document.getElementById("metodo").value;
+const comparables=document.getElementById("comparables").value;
+const nuevas=document.getElementById("nuevas").value;
+const nodiana=document.getElementById("nodiana").value;
+
+const fechaInicial=document.getElementById("fechaInicial").value;
+const fechaActual=document.getElementById("fechaActual").value;
+
+let inicial=0;
+let actual=0;
+let desaparicion=true;
+
+if(!fechaInicial || !fechaActual || fechaActual<fechaInicial){
+alert("Revise las fechas de evaluación.");
+return;
+}
+
+if(!metodo || !comparables || !nuevas || !nodiana){
+alert("Complete los campos de evaluación.");
+return;
+}
+
+for(let i=1;i<=cantidad;i++){
+
+const campoA=document.getElementById("inicial"+i);
+const campoB=document.getElementById("actual"+i);
+const tipo=document.getElementById("tipo"+i).value;
+
+const a=Number(campoA.value);
+const b=Number(campoB.value);
+
+if(campoA.value==="" || campoB.value==="" ||
+!Number.isFinite(a) || !Number.isFinite(b) ||
+a<=0 || b<0){
+
+alert("Revise las mediciones de la lesión "+i);
+return;
+
+}
+
+if(tipo==="nodo" && a<15){
+alert("Revise la elegibilidad del linfonodo "+i);
+return;
+}
+
+if(metodo==="eco" && a<20){
+alert("En ecografía, revise el diámetro inicial mínimo de 20 mm.");
+return;
+}
+
+if(tipo==="masa" && a<10){
+alert("Revise el tamaño inicial de la lesión "+i);
+return;
+}
+
+inicial+=a;
+actual+=b;
+
+if(tipo==="nodo"){
+if(b>=10) desaparicion=false;
+}else{
+if(b>0) desaparicion=false;
+}
+
+}
+
+const campoNadir=document.getElementById("nadir");
+const nadir=Number(campoNadir.value);
+
+if(campoNadir.value==="" ||
+!Number.isFinite(nadir) ||
+nadir<0 || nadir>inicial){
+
+alert("Introduzca un nadir previo válido.");
+return;
+
+}
+
+const variacion=((actual-inicial)/inicial)*100;
+
+const aumento=actual-nadir;
+
+const progresion=nadir>0
+? ((actual-nadir)/nadir)*100
+: null;
+
+let respuesta="";
+let clase="";
+
+if(nuevas==="si" || nodiana==="progresion"){
+
+respuesta="PD — Enfermedad progresiva";
+clase="pd";
+
+}else if(comparables!=="si"){
+
+respuesta="NE — Evaluación no concluyente";
+clase="ne";
+
+}else if(nadir>0 &&
+actual>=nadir*1.20 &&
+aumento>=5){
+
+respuesta="PD — Enfermedad progresiva";
+clase="pd";
+
+}else if(nuevas==="duda" ||
+nodiana==="desconocido" ||
+(nadir===0 && actual>0)){
+
+respuesta="NE — Requiere valoración adicional";
+clase="ne";
+
+}else if(desaparicion && nodiana==="ausentes"){
+
+respuesta="CR — Respuesta completa";
+clase="cr";
+
+}else if(desaparicion || actual<=inicial*0.70){
+
+respuesta="PR — Respuesta parcial";
+clase="pr";
+
+}else{
+
+respuesta="SD — Enfermedad estable";
+clase="sd";
+
+}
+
+const resultado=document.getElementById("resultado");
+
+resultado.hidden=false;
+resultado.className="resultado "+clase;
+
+resultado.innerHTML=`
+<strong>${respuesta}</strong><br><br>
+
+Suma inicial: ${inicial.toFixed(2)} mm<br>
+
+Suma actual: ${actual.toFixed(2)} mm<br>
+
+Nadir previo: ${nadir.toFixed(2)} mm<br>
+
+Variación inicial: ${variacion.toFixed(2)} %<br>
+
+Variación frente al nadir:
+${progresion===null
+? "No calculable"
+: progresion.toFixed(2)+" %"}<br>
+
+Cambio absoluto frente al nadir:
+${aumento.toFixed(2)} mm<br>
+
+Nuevo nadir:
+${Math.min(nadir,actual).toFixed(2)} mm
+
+<hr>
+
+<small>
+Clasificación preliminar de esta evaluación.
+Requiere revisión clínica, selección adecuada
+de lesiones y confirmación cuando corresponda.
+</small>
+`;
+
+resultado.scrollIntoView({behavior:"smooth"});
+
+}
+
+crearLesiones();
+
+document.getElementById("fechaActual").value=
+new Date().toLocaleDateString("en-CA");
+
+</script>
+
+</body>
+</html>
