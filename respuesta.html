@@ -95,6 +95,15 @@ font-size:13px;
 line-height:1.6;
 color:#536873
 }
+.aviso{
+background:#fff4d6;
+padding:15px;
+border-radius:12px;
+font-size:13px;
+line-height:1.6;
+color:#805500;
+margin-top:15px
+}
 footer{
 text-align:center;
 padding:25px;
@@ -111,7 +120,7 @@ color:#536873
 <img src="1797388402860.jpg" alt="VetSolutions">
 <h1><span>Vet</span>Solutions</h1>
 <p>Oncología veterinaria</p>
-<small>Versión 1.3 · Prototipo profesional</small>
+<small>Versión 1.3.1 · Prototipo profesional</small>
 </header>
 
 <a href="./index.html">← Volver al menú</a>
@@ -122,12 +131,34 @@ color:#536873
 
 <p class="nota">
 Evaluación orientativa de tumores sólidos caninos.
-Basada en criterios cRECIST v1.0.
+Prototipo basado en cRECIST v1.0 y referencias
+veterinarias complementarias.
 No aplicable a linfomas ni pacientes felinos.
 </p>
 
+<div class="aviso">
+Herramienta pendiente de validación clínica.
+Los resultados requieren interpretación profesional.
+</div>
+
 <label>Identificación del paciente</label>
 <input id="paciente" placeholder="Nombre o código">
+
+<label>Diagnóstico tumoral</label>
+<input id="diagnostico" placeholder="Tipo de neoplasia">
+
+<label>Tratamiento recibido</label>
+<select id="tratamiento">
+<option value="">Seleccionar</option>
+<option>Quimioterapia</option>
+<option>Cirugía</option>
+<option>Radioterapia</option>
+<option>Electroquimioterapia</option>
+<option>Terapia dirigida</option>
+<option>Tratamiento combinado</option>
+<option>Tratamiento paliativo</option>
+<option>Otro</option>
+</select>
 
 <label>Fecha de evaluación inicial</label>
 <input type="date" id="fechaInicial">
@@ -136,7 +167,7 @@ No aplicable a linfomas ni pacientes felinos.
 <input type="date" id="fechaActual">
 
 <label>Método de evaluación</label>
-<select id="metodo">
+<select id="metodo" onchange="mostrarAvisoEco()">
 <option value="">Seleccionar</option>
 <option value="eco">Ecografía</option>
 <option value="tc">Tomografía</option>
@@ -145,10 +176,17 @@ No aplicable a linfomas ni pacientes felinos.
 <option value="clinica">Medición clínica</option>
 </select>
 
+<div id="avisoEco" class="aviso" hidden>
+La ecografía presenta variabilidad dependiente
+del operador. Utilice preferiblemente el mismo
+operador, equipo, plano anatómico e imágenes
+de referencia.
+</div>
+
 <label>Mediciones comparables</label>
 <select id="comparables">
 <option value="">Seleccionar</option>
-<option value="si">Sí, misma técnica y plano</option>
+<option value="si">Sí, técnica y plano comparables</option>
 <option value="no">No o no confirmado</option>
 </select>
 
@@ -165,12 +203,29 @@ No aplicable a linfomas ni pacientes felinos.
 
 <label>Nadir previo (mm)</label>
 <input type="number" id="nadir" min="0" step="any"
-placeholder="Menor suma registrada previamente">
+placeholder="Menor suma válida registrada">
 
 <p class="nota">
 Incluya la evaluación inicial al identificar el nadir.
-Si este es el primer seguimiento, introduzca la suma inicial.
+Si este es el primer seguimiento, introduzca
+la suma inicial.
 </p>
+
+<label>¿Existió respuesta completa previa?</label>
+<select id="respuestaPrevia">
+<option value="">Seleccionar</option>
+<option value="no">No</option>
+<option value="si">Sí, documentada</option>
+<option value="duda">No determinado</option>
+</select>
+
+<label>¿Existe reaparición tumoral?</label>
+<select id="recidiva">
+<option value="">Seleccionar</option>
+<option value="no">No</option>
+<option value="duda">Sospechada</option>
+<option value="si">Inequívoca según valoración clínica</option>
+</select>
 
 <label>¿Existen nuevas lesiones tumorales?</label>
 <select id="nuevas">
@@ -200,7 +255,8 @@ Nueva evaluación
 </section>
 
 <section>
-<h3>Referencia científica</h3>
+
+<h3>Referencias científicas</h3>
 
 <p class="nota">
 Nguyen SM, Thamm DH, Vail DM, London CA.
@@ -211,110 +267,247 @@ Veterinary and Comparative Oncology.
 DOI: 10.1111/vco.12032.
 </p>
 
-<a href="https://pubmed.ncbi.nlm.nih.gov/23534501/"
+<a href="https://doi.org/10.1111/vco.12032"
 target="_blank" rel="noopener">
-Consultar publicación científica
+Consultar publicación cRECIST
 </a>
 
+<hr>
+
 <p class="nota">
-La ecografía requiere especial precaución por
-su variabilidad. Se recomienda mantener el mismo
-operador, equipo y plano de medición.
-Esta herramienta no sustituye la valoración
-del oncólogo veterinario.
+American Animal Hospital Association.
+2026 AAHA Oncology Guidelines for Dogs and Cats.
+Section 9: Post-treatment monitoring and follow-up care.
 </p>
+
+<a href="https://www.aaha.org/resources/2026-aaha-oncology-guidelines-for-dogs-and-cats/section-9-post-treatment-monitoring-and-follow-up-care/"
+target="_blank" rel="noopener">
+Consultar guía AAHA 2026
+</a>
+
+<hr>
+
+<p class="nota">
+Veterinary Cancer Guidelines and Protocols.
+Outcome Assessments Guideline.
+</p>
+
+<a href="https://vcgp.org/documents/2022/03/outcome-assessments.pdf/"
+target="_blank" rel="noopener">
+Consultar guía VCGP
+</a>
+
+<hr>
+
+<p class="nota">
+Los umbrales dimensionales, las reglas de
+elegibilidad y las situaciones especiales
+requieren revisión contra el consenso original.
+Esta implementación no constituye una
+validación clínica de cRECIST.
+</p>
+
 </section>
 
-<footer>VetSolutions · Oncología veterinaria</footer>
+<footer>
+VetSolutions · Oncología veterinaria
+<br>
+Versión 1.3.1
+</footer>
 
 </main>
 
 <script>
 
+const memoriaLesiones={};
+const EPS=0.00000001;
+
+function valor(id){
+return document.getElementById(id).value;
+}
+
+function ocultarResultado(){
+document.getElementById("resultado").hidden=true;
+}
+
+function mostrarAvisoEco(){
+document.getElementById("avisoEco").hidden=
+valor("metodo")!=="eco";
+ocultarResultado();
+}
+
 function crearLesiones(){
 
-const cantidad=Number(
-document.getElementById("cantidad").value
-);
+const anteriores=document.querySelectorAll(".lesion");
 
+anteriores.forEach((elemento)=>{
+
+const i=elemento.dataset.indice;
+
+memoriaLesiones[i]={
+
+organo:valor("organo"+i),
+local:valor("local"+i),
+tipo:valor("tipo"+i),
+inicial:valor("inicial"+i),
+actual:valor("actual"+i)
+
+};
+
+});
+
+const cantidad=Number(valor("cantidad"));
 const contenedor=document.getElementById("lesiones");
+
 contenedor.innerHTML="";
 
 for(let i=1;i<=cantidad;i++){
 
-contenedor.innerHTML+=`
-<div class="lesion">
+contenedor.insertAdjacentHTML("beforeend",`
+
+<div class="lesion" data-indice="${i}">
 
 <strong>Lesión ${i}</strong>
 
-<label>Localización</label>
-<input id="local${i}" placeholder="Ej. masa hepática">
+<label>Órgano o grupo anatómico</label>
+
+<select id="organo${i}">
+<option value="">Seleccionar</option>
+<option>Hígado</option>
+<option>Bazo</option>
+<option>Riñones</option>
+<option>Pulmón</option>
+<option>Linfonodos</option>
+<option>Estómago</option>
+<option>Intestino</option>
+<option>Páncreas</option>
+<option>Vejiga</option>
+<option>Próstata</option>
+<option>Glándulas adrenales</option>
+<option>Glándulas mamarias</option>
+<option>Piel y tejido subcutáneo</option>
+<option>Hueso</option>
+<option>Otro</option>
+</select>
+
+<label>Localización específica</label>
+<input id="local${i}" placeholder="Ej. lóbulo hepático izquierdo">
 
 <label>Tipo de lesión</label>
+
 <select id="tipo${i}">
-<option value="masa">Masa sólida - eje largo</option>
-<option value="nodo">Linfonodo - eje corto</option>
+<option value="masa">Masa sólida - diámetro mayor</option>
+<option value="nodo">Linfonodo - dimensión transversal</option>
 </select>
 
 <div class="grid">
 
 <div>
 <label>Inicial (mm)</label>
-<input type="number" id="inicial${i}"
-min="0" step="any">
+<input type="number" id="inicial${i}" min="0" step="any">
 </div>
 
 <div>
 <label>Actual (mm)</label>
-<input type="number" id="actual${i}"
-min="0" step="any">
+<input type="number" id="actual${i}" min="0" step="any">
 </div>
 
 </div>
 </div>
-`;
+
+`);
+
+if(memoriaLesiones[i]){
+
+const datos=memoriaLesiones[i];
+
+document.getElementById("organo"+i).value=datos.organo;
+document.getElementById("local"+i).value=datos.local;
+document.getElementById("tipo"+i).value=datos.tipo;
+document.getElementById("inicial"+i).value=datos.inicial;
+document.getElementById("actual"+i).value=datos.actual;
 
 }
+
+}
+
+ocultarResultado();
+
 }
 
 function calcular(){
 
-const cantidad=Number(
-document.getElementById("cantidad").value
-);
+ocultarResultado();
 
-const metodo=document.getElementById("metodo").value;
-const comparables=document.getElementById("comparables").value;
-const nuevas=document.getElementById("nuevas").value;
-const nodiana=document.getElementById("nodiana").value;
+const cantidad=Number(valor("cantidad"));
+const metodo=valor("metodo");
+const comparables=valor("comparables");
+const nuevas=valor("nuevas");
+const nodiana=valor("nodiana");
+const respuestaPrevia=valor("respuestaPrevia");
+const recidiva=valor("recidiva");
 
-const fechaInicial=document.getElementById("fechaInicial").value;
-const fechaActual=document.getElementById("fechaActual").value;
+const fechaInicial=valor("fechaInicial");
+const fechaActual=valor("fechaActual");
 
 let inicial=0;
 let actual=0;
 let desaparicion=true;
+let motivo="";
 
-if(!fechaInicial || !fechaActual || fechaActual<fechaInicial){
+const organos={};
+
+if(!fechaInicial || !fechaActual ||
+fechaActual<fechaInicial){
+
 alert("Revise las fechas de evaluación.");
 return;
+
 }
 
-if(!metodo || !comparables || !nuevas || !nodiana){
+if(!metodo || !comparables || !nuevas ||
+!nodiana || !respuestaPrevia || !recidiva){
+
 alert("Complete los campos de evaluación.");
 return;
+
 }
 
 for(let i=1;i<=cantidad;i++){
 
-const campoA=document.getElementById("inicial"+i);
-const campoB=document.getElementById("actual"+i);
-const tipo=document.getElementById("tipo"+i).value;
+const organo=valor("organo"+i);
+const tipo=valor("tipo"+i);
 
-const a=Number(campoA.value);
-const b=Number(campoB.value);
+const campoA=valor("inicial"+i);
+const campoB=valor("actual"+i);
 
-if(campoA.value==="" || campoB.value==="" ||
+const a=Number(campoA);
+const b=Number(campoB);
+
+if(!organo){
+
+alert("Seleccione el órgano de la lesión "+i);
+return;
+
+}
+
+if(organo==="Otro"){
+
+alert("La agrupación de otros órganos requiere revisión manual.");
+return;
+
+}
+
+organos[organo]=(organos[organo]||0)+1;
+
+if(organos[organo]>2){
+
+alert("Revise la selección: máximo provisional de dos lesiones por órgano.");
+return;
+
+}
+
+if(campoA==="" || campoB==="" ||
 !Number.isFinite(a) || !Number.isFinite(b) ||
 a<=0 || b<0){
 
@@ -324,35 +517,52 @@ return;
 }
 
 if(tipo==="nodo" && a<15){
+
 alert("Revise la elegibilidad del linfonodo "+i);
 return;
+
 }
 
 if(metodo==="eco" && a<20){
-alert("En ecografía, revise el diámetro inicial mínimo de 20 mm.");
+
+alert("Revise el tamaño inicial mínimo provisional de 20 mm en ecografía.");
 return;
+
+}
+
+if(metodo==="rx" && a<20){
+
+alert("Revise la elegibilidad radiográfica de la lesión "+i);
+return;
+
 }
 
 if(tipo==="masa" && a<10){
+
 alert("Revise el tamaño inicial de la lesión "+i);
 return;
+
 }
 
 inicial+=a;
 actual+=b;
 
 if(tipo==="nodo"){
+
 if(b>=10) desaparicion=false;
+
 }else{
+
 if(b>0) desaparicion=false;
-}
 
 }
 
-const campoNadir=document.getElementById("nadir");
-const nadir=Number(campoNadir.value);
+}
 
-if(campoNadir.value==="" ||
+const campoNadir=valor("nadir");
+const nadir=Number(campoNadir);
+
+if(campoNadir==="" ||
 !Number.isFinite(nadir) ||
 nadir<0 || nadir>inicial){
 
@@ -376,18 +586,28 @@ if(nuevas==="si" || nodiana==="progresion"){
 
 respuesta="PD — Enfermedad progresiva";
 clase="pd";
+motivo="Nuevas lesiones o progresión inequívoca de lesiones no diana.";
 
 }else if(comparables!=="si"){
 
 respuesta="NE — Evaluación no concluyente";
 clase="ne";
+motivo="Las mediciones no son comparables.";
 
 }else if(nadir>0 &&
-actual>=nadir*1.20 &&
-aumento>=5){
+progresion>=20-EPS &&
+aumento>=5-EPS){
 
 respuesta="PD — Enfermedad progresiva";
 clase="pd";
+motivo="Cumple los umbrales dimensionales provisionales de progresión.";
+
+}else if(recidiva!=="no" ||
+(respuestaPrevia==="si" && !desaparicion)){
+
+respuesta="NE — Requiere valoración adicional";
+clase="ne";
+motivo="Posible reaparición tumoral. Requiere clasificación clínica.";
 
 }else if(nuevas==="duda" ||
 nodiana==="desconocido" ||
@@ -395,23 +615,38 @@ nodiana==="desconocido" ||
 
 respuesta="NE — Requiere valoración adicional";
 clase="ne";
+motivo="Información insuficiente o situación especial de seguimiento.";
 
 }else if(desaparicion && nodiana==="ausentes"){
 
 respuesta="CR — Respuesta completa";
 clase="cr";
+motivo="Cumple los criterios dimensionales programados de respuesta completa.";
 
-}else if(desaparicion || actual<=inicial*0.70){
+}else if(desaparicion || variacion<=-30+EPS){
 
 respuesta="PR — Respuesta parcial";
 clase="pr";
+motivo="Cumple los criterios programados de respuesta parcial.";
 
 }else{
 
 respuesta="SD — Enfermedad estable";
 clase="sd";
+motivo="No cumple los criterios programados de respuesta o progresión.";
 
 }
+
+const nadirMatematico=Math.min(nadir,actual);
+
+const actualizarNadir=
+comparables==="si" &&
+clase!=="ne" &&
+clase!=="pd";
+
+const nadirPropuesto=actualizarNadir
+? nadirMatematico
+: nadir;
 
 const resultado=document.getElementById("resultado");
 
@@ -419,7 +654,10 @@ resultado.hidden=false;
 resultado.className="resultado "+clase;
 
 resultado.innerHTML=`
+
 <strong>${respuesta}</strong><br><br>
+
+${motivo}<br><br>
 
 Suma inicial: ${inicial.toFixed(2)} mm<br>
 
@@ -437,16 +675,26 @@ ${progresion===null
 Cambio absoluto frente al nadir:
 ${aumento.toFixed(2)} mm<br>
 
-Nuevo nadir:
-${Math.min(nadir,actual).toFixed(2)} mm
+Nadir matemático:
+${nadirMatematico.toFixed(2)} mm<br>
+
+Nadir propuesto para seguimiento:
+${nadirPropuesto.toFixed(2)} mm<br>
+
+${actualizarNadir
+? "<small>Actualización sujeta a revisión profesional.</small>"
+: "<small>Nadir previo conservado. Requiere revisión profesional.</small>"}
 
 <hr>
 
 <small>
-Clasificación preliminar de esta evaluación.
-Requiere revisión clínica, selección adecuada
-de lesiones y confirmación cuando corresponda.
+Clasificación preliminar.
+Los umbrales dimensionales y criterios especiales
+de esta versión requieren validación científica
+y clínica adicional.
+No utilizar como decisión terapéutica autónoma.
 </small>
+
 `;
 
 resultado.scrollIntoView({behavior:"smooth"});
@@ -455,8 +703,20 @@ resultado.scrollIntoView({behavior:"smooth"});
 
 crearLesiones();
 
+const hoy=new Date();
+
 document.getElementById("fechaActual").value=
-new Date().toLocaleDateString("en-CA");
+hoy.getFullYear()+"-"+
+String(hoy.getMonth()+1).padStart(2,"0")+"-"+
+String(hoy.getDate()).padStart(2,"0");
+
+document.querySelector("main").addEventListener(
+"input",ocultarResultado
+);
+
+document.querySelector("main").addEventListener(
+"change",ocultarResultado
+);
 
 </script>
 
