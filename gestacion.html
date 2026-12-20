@@ -6,11 +6,11 @@
 <meta name="theme-color" content="#15334b">
 <title>VetSolutions | Gestación</title>
 <style>
-*{box-sizing:border-box}body{margin:0;background:#f0f5f6;color:#15334b;font:17px system-ui}main{max-width:540px;margin:auto;padding:18px}header,section{padding:24px;border-radius:18px;margin-bottom:16px}header{background:#15334b;color:white}header img{display:block;width:150px;max-width:100%;margin:0 auto 20px;border-radius:12px}h1{margin:0}h1 span{color:#50cfba}section{background:white}label{display:block;margin:15px 0 6px}input,select,button,textarea{width:100%;padding:13px;border:1px solid #ccd5d5;border-radius:9px;font:inherit;background:white;color:#15334b}button{background:#008c87;color:white;border:0;margin-top:18px;cursor:pointer}button.secondary{background:#e0f2ef;color:#15334b}a{color:#008c87}small,p{line-height:1.5}output{display:block;margin-top:20px;white-space:pre-line;color:#007f7b;font-weight:bold;overflow-wrap:anywhere}.edad{font-size:30px;font-weight:bold;color:#007f7b}.aviso{background:#fff4d6;padding:14px;border-radius:12px;font-size:14px}footer{text-align:center;color:#64777c;font-size:14px}[hidden]{display:none!important}details{margin-top:18px}summary{cursor:pointer;font-weight:bold}
+*{box-sizing:border-box}body{margin:0;background:#f0f5f6;color:#15334b;font:17px system-ui}main{max-width:540px;margin:auto;padding:18px}header,section{padding:24px;border-radius:18px;margin-bottom:16px}header{background:#15334b;color:white}header img{display:block;width:150px;max-width:100%;margin:0 auto 20px;border-radius:12px}h1{margin:0}h1 span{color:#50cfba}section{background:white}label{display:block;margin:15px 0 6px}input,select,button,textarea{width:100%;padding:13px;border:1px solid #ccd5d5;border-radius:9px;font:inherit;background:white;color:#15334b}button{background:#008c87;color:white;border:0;margin-top:18px;cursor:pointer}button.secondary{background:#e0f2ef;color:#15334b}a{color:#008c87}small,p{line-height:1.5}output{display:block;margin-top:20px;white-space:pre-line;color:#15334b;font-weight:normal;overflow-wrap:anywhere}.dato-principal{font-weight:bold;color:#007f7b;font-size:19px;display:block;margin:8px 0}.edad{font-size:30px;font-weight:bold;color:#007f7b}.aviso{background:#f0f5f6;padding:14px;border-radius:12px;font-size:14px}footer{text-align:center;color:#64777c;font-size:14px}[hidden]{display:none!important}details{margin-top:18px}summary{cursor:pointer;font-weight:bold}
 </style>
 </head>
 <body><main>
-<header><img src="1797388402860.jpg" alt="Logo VetSolutions"><h1><span>Vet</span>Solutions</h1><p>Reproducción veterinaria · Versión 1.4.0</p></header>
+<header><img src="1797388402860.jpg" alt="Logo VetSolutions"><h1><span>Vet</span>Solutions</h1><p>Reproducción veterinaria · Versión 1.4.1</p></header>
 <a href="./index.html">← Volver al menú</a>
 <section><h2>Calculadora gestacional</h2>
 <form id="f">
@@ -37,8 +37,8 @@
 <button type="button" class="secondary" id="copy" disabled>Copiar evaluación</button>
 <button type="reset" class="secondary">Nueva evaluación</button>
 </form>
-<p class="aviso">Prototipo pendiente de validación clínica. No utilizar para decidir una cesárea ni confirmar madurez fetal. La edad derivada de una duración de referencia no equivale a una edad confirmada por ovulación. Las fórmulas no cubren todos los tamaños ni razas.</p>
-<small>Referencia del modelo original: Beccaglia et al. (2016), DOI: 10.1111/rda.12782. Coeficientes e intervalos operativos pendientes de cotejo científico.</small>
+<p class="aviso">Estimación gestacional basada en biometría ecográfica. Correlacionar con la madurez fetal, la viabilidad y la condición clínica materna para la planificación obstétrica. La biometría por sí sola no determina el momento de cesárea.</p>
+<small><a href="./fundamento.html">Referencias y metodología</a> · Modelos en validación.</small>
 </section><footer>VetSolutions · Uso profesional · WhatsApp 0978768004</footer></main>
 <script>
 const $=id=>document.getElementById(id);
@@ -58,22 +58,24 @@ today();hint();
 $('f').addEventListener('submit',e=>{
 e.preventDefault();clearResult();
 const [a,b]=models[$('s').value][$('m').value];const x=$('x').valueAsNumber;const days=(a-x)/b;const icc=$('m').value==='icc';
-if(!Number.isFinite(days)||x<=0||days<0||days>(icc?45:28)||(icc&&days<25)){error('Medición fuera del intervalo operativo conservador del prototipo. Revisar método y etapa gestacional.');return;}
+if(!Number.isFinite(days)||x<=0||days<0||days>(icc?45:28)||(icc&&days<25)){error('Medición fuera del intervalo operativo provisional. Revisar método y etapa gestacional.');return;}
 const d=$('d').value,ov=$('ov').value,real=$('real').value;
 if(ov&&diff(d,ov)<0){error('La ovulación no puede ser posterior a la ecografía.');return;}
 const probable=date(d);probable.setUTCDate(probable.getUTCDate()+Math.round(days));
 const canine=$('s').value!=='cat';
 const edad=ov?diff(d,ov):canine?63-days:null;
 const titulo=edad===null?'Edad gestacional no calculada':fmt(edad)+' días de gestación';
-const lines=[ov?'Edad según fecha de ovulación introducida.':canine?'Edad estimada por referencia canina de 63 días desde ovulación (63 − días restantes).':'Sin fecha de ovulación: se informa solo el tiempo estimado hasta el parto.'];
-if(edad!==null){const entero=Math.floor(edad);lines.push('Semanas completas: '+Math.floor(entero/7)+' semanas y '+entero%7+' días (sin fracción).');}
-lines.push('Días estimados hasta el parto: '+fmt(days),'Fecha orientativa: '+showDate(probable),'Fórmula: ('+a+' − '+x+') / '+b,'Fecha de ecografía: '+showDate(date(d)),'Modelo: '+$('s').selectedOptions[0].textContent,'Medición: '+$('m').selectedOptions[0].textContent+' · '+fmt(x)+' mm');
+const lines=[ov?'Edad según fecha de ovulación introducida.':canine?'Edad estimada (63 − días restantes); no confirmada por ovulación.':'Sin fecha de ovulación: se informa solo el tiempo estimado hasta el parto.'];
+if(edad!==null){const entero=Math.floor(edad);lines.push('Edad en semanas: '+Math.floor(entero/7)+' semanas y '+entero%7+' días (días completos).');}
+lines.push('Días estimados hasta el parto: '+fmt(days),'Fecha probable de parto: '+showDate(probable),'Fórmula: ('+a+' − '+x+') / '+b,'Fecha de ecografía: '+showDate(date(d)),'Modelo: '+$('s').selectedOptions[0].textContent,'Medición: '+$('m').selectedOptions[0].textContent+' · '+fmt(x)+' mm');
 if(ov)lines.push('Ovulación registrada: '+showDate(date(ov)));
 for(const [id,label] of [['raza','Raza'],['fetos','Fetos observados'],['fc','Frecuencia cardíaca fetal (lpm)'],['madurez','Madurez fetal: observaciones'],['tipo','Tipo de nacimiento'],['vivos','Crías nacidas vivas'],['obs','Observaciones']]){if($(id).value.trim()!=='')lines.push(label+': '+$(id).value);}
 if($('cesarea').value)lines.push('Cesárea programada por el profesional: '+showDate(date($('cesarea').value)));
 if(real){lines.push('Nacimiento registrado: '+showDate(date(real)));const delta=(date(real)-probable)/86400000;lines.push('Diferencia respecto a fecha orientativa redondeada: '+(delta>0?'+':'')+delta+' días. No valida la predicción si hubo intervención.');}
-$('edad').textContent=titulo;$('r').textContent=lines.join('\n');$('panel').hidden=false;$('copy').disabled=false;
-texto='VetSolutions · Evaluación gestacional\n'+titulo+'\n'+lines.join('\n')+'\nPrototipo orientativo. No determina el momento de cesárea.';
+if(canine&&!icc&&days<=7)lines.push('DBP en última semana: menor precisión predictiva.');
+$('edad').textContent=titulo;$('r').replaceChildren();
+for(const line of lines){const row=document.createElement('div');row.textContent=line;if(line.startsWith('Días estimados hasta el parto:')||line.startsWith('Fecha probable de parto:'))row.className='dato-principal';$('r').appendChild(row);}$('panel').hidden=false;$('copy').disabled=false;
+texto='VetSolutions · Evaluación gestacional\n'+titulo+'\n'+lines.join('\n')+'\nBiometría ecográfica: no determina por sí sola el momento de cesárea.';
 });
 $('copy').addEventListener('click',async()=>{if(!texto)return;try{await navigator.clipboard.writeText(texto);alert('Evaluación copiada');}catch(e){alert('No se pudo copiar. Seleccione el resultado manualmente.');}});
 </script></body></html>
