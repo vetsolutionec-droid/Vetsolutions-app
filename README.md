@@ -1,2 +1,2 @@
 # Vetsolutions-app
-Calculadora clínica veterinaria 
+Calculadoras clínicas veterinarias 
