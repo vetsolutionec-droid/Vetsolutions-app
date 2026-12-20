@@ -1,4 +1,4 @@
-const CACHE = "vetsolutions-v1.4.0";
+const CACHE = "vetsolutions-v1.4.1";
 
 const FILES = [
   "./",
