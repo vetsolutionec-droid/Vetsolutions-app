@@ -110,6 +110,8 @@ padding:25px;
 font-size:12px;
 color:#536873
 }
+.leyenda{display:flex;flex-wrap:wrap;gap:6px;margin-top:18px;font-size:12px}
+.leyenda span{padding:6px 9px;border-radius:7px}
 </style>
 </head>
 
@@ -120,7 +122,7 @@ color:#536873
 <img src="1797388402860.jpg" alt="VetSolutions">
 <h1><span>Vet</span>Solutions</h1>
 <p>Oncología veterinaria</p>
-<small>Versión 1.4.0 · Prototipo profesional</small>
+<small>Versión 1.4.1 · Uso profesional · En validación</small>
 </header>
 
 <a href="./index.html">← Volver al menú</a>
@@ -129,17 +131,7 @@ color:#536873
 
 <h2>Respuesta terapéutica</h2>
 
-<p class="nota">
-Evaluación orientativa de tumores sólidos caninos.
-Prototipo basado en cRECIST v1.0 y referencias
-veterinarias complementarias.
-No aplicable a linfomas ni pacientes felinos.
-</p>
-
-<div class="aviso">
-Herramienta pendiente de validación clínica.
-Los resultados requieren interpretación profesional.
-</div>
+<p class="nota">Tumores sólidos caninos · Modelo basado en cRECIST v1.0. No aplicable a linfomas ni pacientes felinos.</p>
 
 <label>Identificación del paciente</label>
 <input id="paciente" placeholder="Nombre o código">
@@ -184,10 +176,7 @@ Los resultados requieren interpretación profesional.
 </select>
 
 <div id="avisoEco" class="aviso" hidden>
-La ecografía presenta variabilidad dependiente
-del operador. Utilice preferiblemente el mismo
-operador, equipo, plano anatómico e imágenes
-de referencia.
+Ecografía: mantener técnica, plano y operador comparables.
 </div>
 
 <label>Mediciones comparables</label>
@@ -213,9 +202,7 @@ de referencia.
 placeholder="Menor suma válida registrada">
 
 <p class="nota">
-Incluya la evaluación inicial al identificar el nadir.
-Si este es el primer seguimiento, introduzca
-la suma inicial.
+Menor suma válida de la serie, incluida la basal.
 </p>
 
 <label>¿Existió respuesta completa previa?</label>
@@ -251,6 +238,9 @@ la suma inicial.
 <option value="desconocido">No evaluadas</option>
 </select>
 
+<div class="leyenda" aria-label="Categorías de respuesta">
+<span class="cr">CR · Completa</span><span class="pr">PR · Parcial</span><span class="sd">SD · Estable</span><span class="pd">PD · Progresiva</span><span class="ne">NE · No evaluable</span>
+</div>
 <button onclick="calcular()">Calcular respuesta</button>
 
 <button class="secondary" onclick="location.reload()">
@@ -262,12 +252,12 @@ Nueva evaluación
 
 </section>
 
-<section><p class="nota">Bibliografía y metodología: sección Fundamento científico, pendiente de publicación. Los criterios programados requieren validación científica y clínica.</p></section>
+<section><a href="./fundamento.html">Referencias y metodología</a></section>
 
 <footer>
 VetSolutions · Oncología veterinaria
 <br>
-Versión 1.4.0
+Versión 1.4.1 · En validación clínica
 </footer>
 
 </main>
@@ -353,7 +343,7 @@ contenedor.insertAdjacentHTML("beforeend",`
 
 <select id="tipo${i}">
 <option value="masa">Masa sólida - diámetro mayor</option>
-<option value="nodo">Linfonodo - dimensión transversal</option>
+<option value="nodo">Linfonodo - dimensión transversal (criterio en revisión)</option>
 </select>
 
 <div class="grid">
@@ -413,6 +403,7 @@ const fechaActual=valor("fechaActual");
 let inicial=0;
 let actual=0;
 let desaparicion=true;
+let incluyeLinfonodos=false;
 let motivo="";
 
 const organos={};
@@ -508,6 +499,7 @@ inicial+=a;
 actual+=b;
 
 if(tipo==="nodo"){
+ incluyeLinfonodos=true;
 
 if(b>=10) desaparicion=false;
 
@@ -555,9 +547,9 @@ clase="ne";
 motivo="Las mediciones no son comparables.";
 
 }else if(cirugia!=="no"){
-respuesta="NE — No evaluable como respuesta terapéutica automática";
+respuesta="NE — No evaluable";
 clase="ne";
-motivo=cirugia==="si"?"Intervención quirúrgica entre controles: separar el cambio dimensional del efecto de otros tratamientos.":"No se confirmó si hubo cirugía entre controles.";
+motivo=cirugia==="si"?"Cirugía entre controles; respuesta no atribuible automáticamente al tratamiento sistémico.":"No se confirmó si hubo cirugía entre controles.";
 
 }else if(nadir>0 &&
 progresion>=20-EPS &&
@@ -565,12 +557,12 @@ aumento>=5-EPS){
 
 respuesta="PD — Enfermedad progresiva";
 clase="pd";
-motivo="Cumple los umbrales dimensionales provisionales de progresión.";
+motivo="Aumento ≥20 % y ≥5 mm frente al nadir.";
 
 }else if(recidiva!=="no" ||
 (respuestaPrevia==="si" && !desaparicion)){
 
-respuesta="NE — No evaluable: requiere valoración adicional";
+respuesta="NE — No evaluable";
 clase="ne";
 motivo=recidiva==="duda"?"Se seleccionó reaparición sospechada.":recidiva==="si"?"Se seleccionó reaparición inequívoca; requiere clasificación clínica.":"Se documentó respuesta completa previa y persisten lesiones medibles.";
 
@@ -578,7 +570,7 @@ motivo=recidiva==="duda"?"Se seleccionó reaparición sospechada.":recidiva==="s
 nodiana==="desconocido" ||
 (nadir===0 && actual>0)){
 
-respuesta="NE — No evaluable: requiere valoración adicional";
+respuesta="NE — No evaluable";
 clase="ne";
 motivo=[respuestaPrevia==="duda"?"Respuesta completa previa no determinada.":"",nuevas==="duda"?"Nuevas lesiones dudosas.":"",nodiana==="desconocido"?"Lesiones no diana no evaluadas.":"",nadir===0 && actual>0?"Medición positiva tras nadir cero; porcentaje no calculable.":""].filter(Boolean).join(" ");
 
@@ -586,19 +578,19 @@ motivo=[respuestaPrevia==="duda"?"Respuesta completa previa no determinada.":"",
 
 respuesta="CR — Respuesta completa";
 clase="cr";
-motivo="Cumple los criterios dimensionales programados de respuesta completa.";
+motivo="Desaparición según criterios programados.";
 
 }else if(desaparicion || variacion<=-30+EPS){
 
 respuesta="PR — Respuesta parcial";
 clase="pr";
-motivo="Cumple los criterios programados de respuesta parcial.";
+motivo="Cumple el criterio programado de respuesta parcial.";
 
 }else{
 
 respuesta="SD — Enfermedad estable";
 clase="sd";
-motivo="No cumple los criterios programados de respuesta o progresión.";
+motivo="Sin criterios de respuesta parcial ni progresión.";
 
 }
 
@@ -626,6 +618,7 @@ resultado.innerHTML=`
 <strong>${respuesta}</strong><br><br>
 
 ${motivo}<br><br>
+${incluyeLinfonodos?"<small>Eje linfonodal: criterio pendiente de confirmación; revisar clasificación.</small><br><br>":""}
 ${estado?estado+"<br><br>":""}
 ${preInfo}
 <strong>Comparación dimensional</strong><br>
@@ -650,18 +643,10 @@ Nadir propuesto para la serie original:
 ${nadirPropuesto.toFixed(2)} mm<br>
 
 ${actualizarNadir
-? "<small>Actualización sujeta a revisión profesional.</small>"
-: "<small>Nadir previo conservado. Si hubo cirugía, valorar una nueva serie de seguimiento. Requiere revisión profesional.</small>"}
+? "<small></small>"
+: "<small>Nadir previo conservado.</small>"}
 
-<hr>
 
-<small>
-Clasificación preliminar. Ausencia de masas detectables no excluye enfermedad microscópica.
-Los umbrales dimensionales y criterios especiales
-de esta versión requieren validación científica
-y clínica adicional.
-No utilizar como decisión terapéutica autónoma.
-</small>
 
 `;
 
@@ -672,7 +657,7 @@ resultado.scrollIntoView({behavior:"smooth"});
 async function copiarEvaluacion(){
 const r=document.getElementById("resultado");
 if(r.hidden)return;
-try{await navigator.clipboard.writeText("VetSolutions 1.4.0\n"+r.innerText);alert("Resultado copiado");}catch(e){alert("Seleccione y copie el resultado manualmente.");}
+try{await navigator.clipboard.writeText("VetSolutions 1.4.1\n"+r.innerText);alert("Resultado copiado");}catch(e){alert("Seleccione y copie el resultado manualmente.");}
 }
 crearLesiones();
 
