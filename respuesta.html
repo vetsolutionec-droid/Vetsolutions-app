@@ -120,7 +120,7 @@ color:#536873
 <img src="1797388402860.jpg" alt="VetSolutions">
 <h1><span>Vet</span>Solutions</h1>
 <p>Oncología veterinaria</p>
-<small>Versión 1.3.1 · Prototipo profesional</small>
+<small>Versión 1.4.0 · Prototipo profesional</small>
 </header>
 
 <a href="./index.html">← Volver al menú</a>
@@ -159,7 +159,13 @@ Los resultados requieren interpretación profesional.
 <option>Tratamiento combinado</option>
 <option>Tratamiento paliativo</option>
 <option>Otro</option>
+<option>Seguimiento sin intervención</option>
 </select>
+
+<label>¿Se realizó cirugía entre las evaluaciones?</label>
+<select id="cirugia"><option value="">Seleccionar</option><option value="no">No</option><option value="si">Sí</option><option value="duda">No confirmado</option></select>
+<label>Suma prequirúrgica (mm, opcional)</label>
+<input type="number" id="prequirurgica" min="0" step="any">
 
 <label>Fecha de evaluación inicial</label>
 <input type="date" id="fechaInicial">
@@ -251,69 +257,17 @@ la suma inicial.
 Nueva evaluación
 </button>
 
-<div id="resultado" hidden></div>
+<div id="resultado" hidden aria-live="polite"></div>
+<button id="copiarResultado" class="secondary" onclick="copiarEvaluacion()" hidden>Copiar evaluación</button>
 
 </section>
 
-<section>
-
-<h3>Referencias científicas</h3>
-
-<p class="nota">
-Nguyen SM, Thamm DH, Vail DM, London CA.
-Response evaluation criteria for solid tumours
-in dogs (v1.0).
-Veterinary and Comparative Oncology.
-2015;13(3):176-183.
-DOI: 10.1111/vco.12032.
-</p>
-
-<a href="https://doi.org/10.1111/vco.12032"
-target="_blank" rel="noopener">
-Consultar publicación cRECIST
-</a>
-
-<hr>
-
-<p class="nota">
-American Animal Hospital Association.
-2026 AAHA Oncology Guidelines for Dogs and Cats.
-Section 9: Post-treatment monitoring and follow-up care.
-</p>
-
-<a href="https://www.aaha.org/resources/2026-aaha-oncology-guidelines-for-dogs-and-cats/section-9-post-treatment-monitoring-and-follow-up-care/"
-target="_blank" rel="noopener">
-Consultar guía AAHA 2026
-</a>
-
-<hr>
-
-<p class="nota">
-Veterinary Cancer Guidelines and Protocols.
-Outcome Assessments Guideline.
-</p>
-
-<a href="https://vcgp.org/documents/2022/03/outcome-assessments.pdf/"
-target="_blank" rel="noopener">
-Consultar guía VCGP
-</a>
-
-<hr>
-
-<p class="nota">
-Los umbrales dimensionales, las reglas de
-elegibilidad y las situaciones especiales
-requieren revisión contra el consenso original.
-Esta implementación no constituye una
-validación clínica de cRECIST.
-</p>
-
-</section>
+<section><p class="nota">Bibliografía y metodología: sección Fundamento científico, pendiente de publicación. Los criterios programados requieren validación científica y clínica.</p></section>
 
 <footer>
 VetSolutions · Oncología veterinaria
 <br>
-Versión 1.3.1
+Versión 1.4.0
 </footer>
 
 </main>
@@ -329,6 +283,7 @@ return document.getElementById(id).value;
 
 function ocultarResultado(){
 document.getElementById("resultado").hidden=true;
+document.getElementById("copiarResultado").hidden=true;
 }
 
 function mostrarAvisoEco(){
@@ -447,6 +402,10 @@ const nuevas=valor("nuevas");
 const nodiana=valor("nodiana");
 const respuestaPrevia=valor("respuestaPrevia");
 const recidiva=valor("recidiva");
+const cirugia=valor("cirugia");
+const preTexto=valor("prequirurgica");
+const pre=preTexto===""?null:Number(preTexto);
+if(!cirugia || (pre!==null && (!Number.isFinite(pre)||pre<0)) || (valor("tratamiento")==="Cirugía" && cirugia==="no")){alert("Revise los datos de intervención quirúrgica.");return;}
 
 const fechaInicial=valor("fechaInicial");
 const fechaActual=valor("fechaActual");
@@ -591,9 +550,14 @@ motivo="Nuevas lesiones o progresión inequívoca de lesiones no diana.";
 
 }else if(comparables!=="si"){
 
-respuesta="NE — Evaluación no concluyente";
+respuesta="NE — No evaluable";
 clase="ne";
 motivo="Las mediciones no son comparables.";
+
+}else if(cirugia!=="no"){
+respuesta="NE — No evaluable como respuesta terapéutica automática";
+clase="ne";
+motivo=cirugia==="si"?"Intervención quirúrgica entre controles: separar el cambio dimensional del efecto de otros tratamientos.":"No se confirmó si hubo cirugía entre controles.";
 
 }else if(nadir>0 &&
 progresion>=20-EPS &&
@@ -606,17 +570,17 @@ motivo="Cumple los umbrales dimensionales provisionales de progresión.";
 }else if(recidiva!=="no" ||
 (respuestaPrevia==="si" && !desaparicion)){
 
-respuesta="NE — Requiere valoración adicional";
+respuesta="NE — No evaluable: requiere valoración adicional";
 clase="ne";
-motivo="Posible reaparición tumoral. Requiere clasificación clínica.";
+motivo=recidiva==="duda"?"Se seleccionó reaparición sospechada.":recidiva==="si"?"Se seleccionó reaparición inequívoca; requiere clasificación clínica.":"Se documentó respuesta completa previa y persisten lesiones medibles.";
 
-}else if(nuevas==="duda" ||
+}else if(respuestaPrevia==="duda" || nuevas==="duda" ||
 nodiana==="desconocido" ||
 (nadir===0 && actual>0)){
 
-respuesta="NE — Requiere valoración adicional";
+respuesta="NE — No evaluable: requiere valoración adicional";
 clase="ne";
-motivo="Información insuficiente o situación especial de seguimiento.";
+motivo=[respuestaPrevia==="duda"?"Respuesta completa previa no determinada.":"",nuevas==="duda"?"Nuevas lesiones dudosas.":"",nodiana==="desconocido"?"Lesiones no diana no evaluadas.":"",nadir===0 && actual>0?"Medición positiva tras nadir cero; porcentaje no calculable.":""].filter(Boolean).join(" ");
 
 }else if(desaparicion && nodiana==="ausentes"){
 
@@ -649,9 +613,12 @@ const nadirPropuesto=actualizarNadir
 ? nadirMatematico
 : nadir;
 
+const estado=cirugia==="si"? (actual===0 && nuevas==="no" && nodiana==="ausentes" && comparables==="si"?"Sin masas detectables según los datos registrados (estado posquirúrgico).":"Estado posquirúrgico: requiere valoración de enfermedad residual."):"";
+const preInfo=cirugia==="si" && pre!==null?`Suma prequirúrgica: ${pre.toFixed(2)} mm<br>Variación prequirúrgica respecto a basal: ${((pre-inicial)/inicial*100).toFixed(2)} %<br>`:"";
 const resultado=document.getElementById("resultado");
 
 resultado.hidden=false;
+document.getElementById("copiarResultado").hidden=false;
 resultado.className="resultado "+clase;
 
 resultado.innerHTML=`
@@ -659,6 +626,9 @@ resultado.innerHTML=`
 <strong>${respuesta}</strong><br><br>
 
 ${motivo}<br><br>
+${estado?estado+"<br><br>":""}
+${preInfo}
+<strong>Comparación dimensional</strong><br>
 
 Suma inicial: ${inicial.toFixed(2)} mm<br>
 
@@ -666,7 +636,7 @@ Suma actual: ${actual.toFixed(2)} mm<br>
 
 Nadir previo: ${nadir.toFixed(2)} mm<br>
 
-Variación inicial: ${variacion.toFixed(2)} %<br>
+Variación respecto al basal: ${variacion.toFixed(2)} %<br>
 
 Variación frente al nadir:
 ${progresion===null
@@ -676,20 +646,17 @@ ${progresion===null
 Cambio absoluto frente al nadir:
 ${aumento.toFixed(2)} mm<br>
 
-Nadir matemático:
-${nadirMatematico.toFixed(2)} mm<br>
-
-Nadir propuesto para seguimiento:
+Nadir propuesto para la serie original:
 ${nadirPropuesto.toFixed(2)} mm<br>
 
 ${actualizarNadir
 ? "<small>Actualización sujeta a revisión profesional.</small>"
-: "<small>Nadir previo conservado. Requiere revisión profesional.</small>"}
+: "<small>Nadir previo conservado. Si hubo cirugía, valorar una nueva serie de seguimiento. Requiere revisión profesional.</small>"}
 
 <hr>
 
 <small>
-Clasificación preliminar.
+Clasificación preliminar. Ausencia de masas detectables no excluye enfermedad microscópica.
 Los umbrales dimensionales y criterios especiales
 de esta versión requieren validación científica
 y clínica adicional.
@@ -702,6 +669,11 @@ resultado.scrollIntoView({behavior:"smooth"});
 
 }
 
+async function copiarEvaluacion(){
+const r=document.getElementById("resultado");
+if(r.hidden)return;
+try{await navigator.clipboard.writeText("VetSolutions 1.4.0\n"+r.innerText);alert("Resultado copiado");}catch(e){alert("Seleccione y copie el resultado manualmente.");}
+}
 crearLesiones();
 
 const hoy=new Date();
