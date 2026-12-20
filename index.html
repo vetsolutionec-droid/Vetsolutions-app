@@ -1,4 +1,3 @@
-
 <!DOCTYPE html>
 <html lang="es" translate="no">
 <head>
@@ -6,62 +5,239 @@
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <meta name="theme-color" content="#15334B">
 <title>VetSolutions App</title>
+
 <style>
 *{box-sizing:border-box}
-body{margin:0;background:#f0f5f6;color:#15334b;font-family:Arial,sans-serif}
-main{max-width:540px;margin:auto;padding:18px}
-header{background:#15334b;color:white;padding:26px;border-radius:20px}
+
+body{
+margin:0;
+background:#f0f5f6;
+color:#15334b;
+font-family:Arial,sans-serif
+}
+
+main{
+max-width:540px;
+margin:auto;
+padding:18px
+}
+
+header{
+background:#15334b;
+color:white;
+padding:26px;
+border-radius:20px
+}
+
 h1{margin:0;font-size:32px}
 h1 span{color:#50cfba}
 header p{color:#b7e6df;line-height:1.5}
 header small{color:white}
-section{background:white;border-radius:16px;padding:20px;margin-top:16px}
+
+section{
+background:white;
+border-radius:16px;
+padding:20px;
+margin-top:16px
+}
+
 h2{font-size:21px;margin-top:0}
-h3{font-size:12px;letter-spacing:1px;color:#607580;margin:24px 0 12px}
-label{display:block;font-size:14px;margin-top:15px}
-input{width:100%;padding:14px;border:1px solid #c6d8dc;border-radius:10px;font-size:18px;margin-top:7px}
+
+h3{
+font-size:12px;
+letter-spacing:1px;
+color:#607580;
+margin:24px 0 12px
+}
+
+label{
+display:block;
+font-size:14px;
+margin-top:15px
+}
+
+input{
+width:100%;
+padding:14px;
+border:1px solid #c6d8dc;
+border-radius:10px;
+font-size:18px;
+margin-top:7px
+}
+
 button{cursor:pointer;font:inherit}
-.primary{width:100%;background:#008c87;color:white;border:0;border-radius:10px;padding:14px;margin-top:18px}
-.menu{display:flex;align-items:center;gap:14px;width:100%;background:white;color:#15334b;border:1px solid #e2ecee;border-radius:15px;padding:16px;margin-bottom:12px;text-align:left}
-.symbol{display:grid;place-items:center;background:#e0f2ef;color:#008c87;border-radius:12px;width:48px;height:48px;flex-shrink:0}
-.symbol svg{width:27px;height:27px;fill:none;stroke:currentColor;stroke-width:1.8;stroke-linecap:round;stroke-linejoin:round}
+
+.primary{
+width:100%;
+background:#008c87;
+color:white;
+border:0;
+border-radius:10px;
+padding:14px;
+margin-top:18px
+}
+
+.menu{
+display:flex;
+align-items:center;
+gap:14px;
+width:100%;
+background:white;
+color:#15334b;
+border:1px solid #e2ecee;
+border-radius:15px;
+padding:16px;
+margin-bottom:12px;
+text-align:left
+}
+
+.symbol{
+display:grid;
+place-items:center;
+background:#e0f2ef;
+color:#008c87;
+border-radius:12px;
+width:48px;
+height:48px;
+flex-shrink:0
+}
+
+.symbol svg{
+width:27px;
+height:27px;
+fill:none;
+stroke:currentColor;
+stroke-width:1.8;
+stroke-linecap:round;
+stroke-linejoin:round
+}
+
 .info{flex:1}
 .info strong{display:block;font-size:16px}
 .info small{margin-top:5px}
 .arrow{font-size:26px;color:#008c87}
-small{display:block;color:#607580;font-size:13px;line-height:1.5;margin-top:12px}
-output{display:block;color:#008c87;font-size:30px;font-weight:bold;text-align:center;margin-top:20px;overflow-wrap:anywhere}
-.actions{display:flex;gap:10px;margin-top:15px}
-.secondary{flex:1;background:#e0f2ef;color:#006b68;border:0;border-radius:10px;padding:12px}
-.back{background:transparent;color:#008c87;border:0;padding:15px 0;font-weight:bold}
-footer{text-align:center;padding:25px;font-size:12px;color:#607580;line-height:1.7}
+
+small{
+display:block;
+color:#607580;
+font-size:13px;
+line-height:1.5;
+margin-top:12px
+}
+
+output{
+display:block;
+color:#008c87;
+font-size:30px;
+font-weight:bold;
+text-align:center;
+margin-top:20px;
+overflow-wrap:anywhere
+}
+
+.detalle{
+font-size:15px;
+font-weight:normal;
+line-height:1.8;
+margin-top:12px;
+padding:15px;
+border-radius:12px;
+text-align:left;
+white-space:pre-line
+}
+
+.verde{
+background:#d1fae5;
+color:#065f46
+}
+
+.amarillo{
+background:#fef3c7;
+color:#92400e
+}
+
+.naranja{
+background:#ffedd5;
+color:#9a3412
+}
+
+.neutro{
+background:#f0f5f6;
+color:#15334b
+}
+
+.actions{
+display:flex;
+gap:10px;
+margin-top:15px
+}
+
+.secondary{
+flex:1;
+background:#e0f2ef;
+color:#006b68;
+border:0;
+border-radius:10px;
+padding:12px
+}
+
+.back{
+background:transparent;
+color:#008c87;
+border:0;
+padding:15px 0;
+font-weight:bold
+}
+
+footer{
+text-align:center;
+padding:25px;
+font-size:12px;
+color:#607580;
+line-height:1.7
+}
+
 [hidden]{display:none!important}
-.menu:disabled{opacity:.65;cursor:default}
+
+.menu:disabled{
+opacity:.65;
+cursor:default
+}
 </style>
-  <link rel="manifest" href="./manifest.json">
+
+<link rel="manifest" href="./manifest.json">
 <link rel="apple-touch-icon" href="./icon-192.png">
+
 <script>
-if ("serviceWorker" in navigator) {
-  window.addEventListener("load", () => {
-    navigator.serviceWorker.register("./sw.js")
-      .catch(console.error);
-  });
+if("serviceWorker" in navigator){
+window.addEventListener("load",()=>{
+navigator.serviceWorker.register("./sw.js")
+.catch(console.error);
+});
 }
 </script>
+
 </head>
+
 <body>
 <main>
+
 <header>
-  
+
 <img src="1797388402860.jpg"
-     alt="Logo VetSolutions"
-     style="display:block;width:150px;max-width:100%;height:auto;margin:0 auto 18px;border-radius:12px;">
+alt="Logo VetSolutions"
+style="display:block;width:150px;max-width:100%;height:auto;margin:0 auto 18px;border-radius:12px;">
+
 <h1><span>Vet</span>Solutions</h1>
+
 <p>Calculadoras clínicas veterinarias</p>
-<small>Versión 1.3.1 · Prototipo profesional</small>
+
+<small>Versión 1.4.0 · Prototipo profesional</small>
+
 </header>
 
 <div id="inicio">
+
 <h3>ONCOLOGÍA VETERINARIA</h3>
 
 <button class="menu" onclick="abrir('linfo')">
@@ -73,7 +249,7 @@ if ("serviceWorker" in navigator) {
 </span>
 <span class="info">
 <strong>Índice linfonodal</strong>
-<small>Evaluación morfológica</small>
+<small>Evaluación e interpretación morfológica</small>
 </span>
 <span class="arrow">›</span>
 </button>
@@ -86,7 +262,7 @@ if ("serviceWorker" in navigator) {
 </span>
 <span class="info">
 <strong>Volumen tumoral</strong>
-<small>Estimación volumétrica</small>
+<small>Estimación y comparación volumétrica</small>
 </span>
 <span class="arrow">›</span>
 </button>
@@ -112,7 +288,7 @@ if ("serviceWorker" in navigator) {
 </span>
 <span class="info">
 <strong>Respuesta terapéutica</strong>
-<small>Evaluación oncológica · cRECIST (prototipo)</small>
+<small>Evaluación oncológica · cRECIST</small>
 </span>
 <span class="arrow">›</span>
 </button>
@@ -130,65 +306,156 @@ if ("serviceWorker" in navigator) {
 <strong>Calculadora gestacional</strong>
 <small>Estimación ecográfica gestacional</small>
 </span>
+<span class="arrow">›</span>
 </button>
+
+<h3>DOCUMENTACIÓN CIENTÍFICA</h3>
+
+<button class="menu" disabled>
+<span class="symbol">
+<svg viewBox="0 0 24 24">
+<path d="M4 3h7a3 3 0 0 1 3 3v15a4 4 0 0 0-4-4H4z"/>
+<path d="M14 6a3 3 0 0 1 3-3h3v14h-2a4 4 0 0 0-4 4"/>
+</svg>
+</span>
+<span class="info">
+<strong>Fundamento científico</strong>
+<small>Bibliografía y metodología · Próximamente</small>
+</span>
+<span class="arrow">›</span>
+</button>
+
 </div>
 
 <div id="regresar" hidden>
-<button class="back" onclick="volver()">← Menú principal</button>
+<button class="back" onclick="volver()">
+← Menú principal
+</button>
 </div>
 
+<!-- ÍNDICE LINFONODAL -->
+
 <section id="linfo" hidden>
+
 <h2>Índice linfonodal</h2>
+
 <label>Eje largo (mm)
 <input id="l" type="number" min="0" step="any" inputmode="decimal">
 </label>
+
 <label>Eje corto (mm)
 <input id="s" type="number" min="0" step="any" inputmode="decimal">
 </label>
-<button class="primary" onclick="linfonodo()">Calcular índice</button>
+
+<button class="primary" onclick="linfonodo()">
+Calcular índice
+</button>
+
 <output id="r1" aria-live="polite"></output>
+
+<div id="d1" class="detalle" hidden></div>
+
 <div class="actions">
-<button class="secondary" onclick="copiar('r1')">Copiar</button>
-<button class="secondary" onclick="limpiar('linfo')">Limpiar</button>
+<button class="secondary" onclick="copiar('r1','d1')">
+Copiar
+</button>
+<button class="secondary" onclick="limpiar('linfo')">
+Limpiar
+</button>
 </div>
-<small>Relación eje corto / eje largo. No determina malignidad por sí sola.</small>
+
+<small>
+Interpretación morfológica orientativa.
+El índice no determina malignidad por sí solo.
+El valor de 0,50 no constituye un umbral diagnóstico universal.
+</small>
+
 </section>
 
+<!-- VOLUMEN TUMORAL -->
+
 <section id="tumor" hidden>
+
 <h2>Volumen tumoral estimado</h2>
+
 <label>Longitud (mm)
 <input id="a" type="number" min="0" step="any" inputmode="decimal">
 </label>
+
 <label>Ancho (mm)
 <input id="b" type="number" min="0" step="any" inputmode="decimal">
 </label>
+
 <label>Altura (mm)
 <input id="c" type="number" min="0" step="any" inputmode="decimal">
 </label>
-<button class="primary" onclick="volumen()">Calcular volumen</button>
+
+<label>Volumen tumoral previo (cm³) — opcional
+<input id="volPrevio" type="number" min="0" step="any" inputmode="decimal">
+</label>
+
+<button class="primary" onclick="volumen()">
+Calcular volumen
+</button>
+
 <output id="r2" aria-live="polite"></output>
+
+<div id="d2" class="detalle" hidden></div>
+
 <div class="actions">
-<button class="secondary" onclick="copiar('r2')">Copiar</button>
-<button class="secondary" onclick="limpiar('tumor')">Limpiar</button>
+<button class="secondary" onclick="copiar('r2','d2')">
+Copiar
+</button>
+<button class="secondary" onclick="limpiar('tumor')">
+Limpiar
+</button>
 </div>
-<small>Modelo elipsoidal: π × longitud × ancho × altura / 6. Menos representativo en masas irregulares.</small>
+
+<small>
+Estimación mediante modelo elipsoidal.
+Menos representativa en masas irregulares.
+Los cambios volumétricos no equivalen a una clasificación cRECIST.
+</small>
+
 </section>
 
+<!-- SEGUIMIENTO ONCOLÓGICO -->
+
 <section id="control" hidden>
+
 <h2>Seguimiento oncológico</h2>
+
 <label>Diámetro de referencia (mm)
 <input id="prev" type="number" min="0" step="any" inputmode="decimal">
 </label>
+
 <label>Diámetro actual (mm)
 <input id="act" type="number" min="0" step="any" inputmode="decimal">
 </label>
-<button class="primary" onclick="seguimiento()">Calcular variación</button>
+
+<button class="primary" onclick="seguimiento()">
+Calcular variación
+</button>
+
 <output id="r3" aria-live="polite"></output>
+
+<div id="d3" class="detalle" hidden></div>
+
 <div class="actions">
-<button class="secondary" onclick="copiar('r3')">Copiar</button>
-<button class="secondary" onclick="limpiar('control')">Limpiar</button>
+<button class="secondary" onclick="copiar('r3','d3')">
+Copiar
+</button>
+<button class="secondary" onclick="limpiar('control')">
+Limpiar
+</button>
 </div>
-<small>Comparar la misma lesión y el mismo eje. No equivale a una clasificación cRECIST.</small>
+
+<small>
+Comparar la misma lesión y el mismo eje.
+Una medición de cero no confirma ausencia de enfermedad microscópica.
+No equivale a una clasificación cRECIST.
+</small>
+
 </section>
 
 <footer>
@@ -196,108 +463,426 @@ VetSolutions · Uso profesional<br>
 Prototipo pendiente de validación clínica<br>
 WhatsApp 0978768004
 </footer>
+
 </main>
 
 <script>
+
 const el=id=>document.getElementById(id);
+
 const num=id=>el(id).valueAsNumber;
+
 const positivo=n=>Number.isFinite(n)&&n>0;
+
+const noNegativo=n=>Number.isFinite(n)&&n>=0;
+
 const fmt=(n,d)=>n.toLocaleString('es-EC',{
 minimumFractionDigits:d,
 maximumFractionDigits:d
 });
 
+const signo=(n,d)=>(n>0?'+':'')+fmt(n,d);
+
+const EPS=0.00000001;
+
 function mostrar(id,t,valido=true){
+
 el(id).textContent=t;
+
 el(id).dataset.valido=valido?'si':'no';
+
+}
+
+function detalle(id,texto,color='neutro'){
+
+const d=el(id);
+
+d.textContent=texto;
+
+d.className='detalle '+color;
+
+d.hidden=false;
+
+}
+
+function ocultarDetalle(id){
+
+el(id).textContent='';
+
+el(id).hidden=true;
+
 }
 
 function abrir(id){
+
 el('inicio').hidden=true;
+
 el('regresar').hidden=false;
+
 document.querySelectorAll('section').forEach(s=>{
 s.hidden=s.id!==id;
 });
+
 window.scrollTo(0,0);
+
 }
 
 function volver(){
+
 document.querySelectorAll('section').forEach(s=>{
 s.hidden=true;
 });
+
 el('inicio').hidden=false;
+
 el('regresar').hidden=true;
+
 window.scrollTo(0,0);
+
 }
+
+// ÍNDICE LINFONODAL
 
 function linfonodo(){
-let l=num('l'),s=num('s');
+
+ocultarDetalle('d1');
+
+let l=num('l');
+
+let s=num('s');
+
 if(!positivo(l)||!positivo(s)||s>l){
+
 mostrar('r1','Revisar medidas',false);
+
 return;
+
 }
-mostrar('r1',fmt(s/l,3));
+
+let indice=s/l;
+
+let interpretacion='';
+
+let color='';
+
+if(Math.abs(indice-0.5)<EPS){
+
+interpretacion='Valor de referencia morfológico';
+
+color='amarillo';
+
+}else if(indice<0.5){
+
+interpretacion='Morfología ovalada o alargada';
+
+color='verde';
+
+}else{
+
+interpretacion='Tendencia al redondeamiento';
+
+color='naranja';
+
 }
+
+mostrar('r1',fmt(indice,3));
+
+detalle(
+'d1',
+'Eje largo: '+fmt(l,2)+' mm\n'+
+'Eje corto: '+fmt(s,2)+' mm\n'+
+'Interpretación: '+interpretacion+'\n\n'+
+'Correlacionar con las demás características ecográficas y hallazgos clínicos.',
+color
+);
+
+}
+
+// VOLUMEN TUMORAL
 
 function volumen(){
-let a=num('a'),b=num('b'),c=num('c');
+
+ocultarDetalle('d2');
+
+let a=num('a');
+
+let b=num('b');
+
+let c=num('c');
+
+let previo=num('volPrevio');
+
+let hayPrevio=el('volPrevio').value.trim()!=='';
+
 if(![a,b,c].every(positivo)){
+
 mostrar('r2','Revisar medidas',false);
+
 return;
+
 }
+
+if(hayPrevio&&!noNegativo(previo)){
+
+mostrar('r2','Revisar volumen previo',false);
+
+return;
+
+}
+
 let v=Math.PI*a*b*c/6000;
+
 if(!positivo(v)){
+
 mostrar('r2','Revisar medidas',false);
+
 return;
+
 }
+
 mostrar('r2',fmt(v,3)+' cm³');
+
+if(!hayPrevio){
+
+detalle(
+'d2',
+'Volumen tumoral actual: '+fmt(v,3)+' cm³\n'+
+'Sin volumen previo registrado.',
+'neutro'
+);
+
+return;
+
 }
+
+let diferencia=v-previo;
+
+let variacion=previo>0?
+(diferencia/previo)*100:null;
+
+let interpretacion='';
+
+let color='';
+
+if(Math.abs(diferencia)<EPS){
+
+interpretacion='Sin variación volumétrica';
+
+color='neutro';
+
+}else if(diferencia<0){
+
+interpretacion='Disminución volumétrica';
+
+color='verde';
+
+}else{
+
+interpretacion='Aumento volumétrico';
+
+color='naranja';
+
+}
+
+let texto=
+'Volumen actual: '+fmt(v,3)+' cm³\n'+
+'Volumen previo: '+fmt(previo,3)+' cm³\n'+
+'Diferencia: '+signo(diferencia,3)+' cm³\n';
+
+if(variacion!==null&&Number.isFinite(variacion)){
+
+texto+='Variación: '+signo(variacion,2)+' %\n';
+
+}else{
+
+texto+='Variación porcentual: no calculable\n';
+
+}
+
+texto+='\nInterpretación: '+interpretacion;
+
+detalle('d2',texto,color);
+
+}
+
+// SEGUIMIENTO ONCOLÓGICO
 
 function seguimiento(){
-let p=num('prev'),a=num('act');
-if(!positivo(p)||!positivo(a)){
+
+ocultarDetalle('d3');
+
+let p=num('prev');
+
+let a=num('act');
+
+if(!noNegativo(p)||!noNegativo(a)){
+
 mostrar('r3','Revisar medidas',false);
+
 return;
-}
-let v=(a-p)/p*100;
-if(!Number.isFinite(v)){
-mostrar('r3','Revisar medidas',false);
-return;
-}
-mostrar('r3',(v>0?'+':'')+fmt(v,2)+' %');
+
 }
 
-async function copiar(id){
+let diferencia=a-p;
+
+let interpretacion='';
+
+let color='';
+
+if(p===0&&a>0){
+
+interpretacion='Medición actual positiva tras referencia de cero. Requiere valoración clínica.';
+
+color='naranja';
+
+}else if(p===0&&a===0){
+
+interpretacion='Ambas mediciones son de cero.';
+
+color='neutro';
+
+}else if(a===0){
+
+interpretacion='Lesión sin dimensión medible registrada.';
+
+color='verde';
+
+}else if(Math.abs(diferencia)<EPS){
+
+interpretacion='Sin variación dimensional';
+
+color='neutro';
+
+}else if(diferencia<0){
+
+interpretacion='Disminución dimensional';
+
+color='verde';
+
+}else{
+
+interpretacion='Aumento dimensional';
+
+color='naranja';
+
+}
+
+let v=p>0?(a-p)/p*100:null;
+
+if(v!==null&&Number.isFinite(v)){
+
+mostrar('r3',signo(v,2)+' %');
+
+}else{
+
+mostrar('r3','No calculable en %');
+
+}
+
+detalle(
+'d3',
+'Diámetro de referencia: '+fmt(p,2)+' mm\n'+
+'Diámetro actual: '+fmt(a,2)+' mm\n'+
+'Diferencia: '+signo(diferencia,2)+' mm\n\n'+
+'Interpretación: '+interpretacion,
+color
+);
+
+}
+
+// COPIAR RESULTADOS
+
+async function copiar(id,detalleId){
+
 let resultado=el(id);
+
 if(resultado.dataset.valido!=='si'){
+
 alert('Primero realiza un cálculo válido.');
+
 return;
+
 }
+
+let texto='VetSolutions\n'+resultado.textContent;
+
+if(detalleId&&!el(detalleId).hidden){
+
+texto+='\n\n'+el(detalleId).textContent;
+
+}
+
+texto+='\n\nResultado orientativo. Requiere interpretación profesional.';
+
 try{
-await navigator.clipboard.writeText(resultado.textContent);
+
+await navigator.clipboard.writeText(texto);
+
 alert('Resultado copiado');
+
 }catch(error){
+
 alert('No se pudo copiar. Selecciona el resultado manualmente.');
+
 }
+
 }
+
+// LIMPIAR CAMPOS
 
 function limpiar(id){
+
 el(id).querySelectorAll('input').forEach(i=>{
+
 i.value='';
+
 });
+
 el(id).querySelectorAll('output').forEach(o=>{
+
 o.textContent='';
+
 o.dataset.valido='no';
+
 });
+
+el(id).querySelectorAll('.detalle').forEach(d=>{
+
+d.textContent='';
+
+d.hidden=true;
+
+});
+
 }
 
 document.querySelectorAll('section input').forEach(i=>{
+
 i.addEventListener('input',()=>{
-let o=i.closest('section').querySelector('output');
+
+let seccion=i.closest('section');
+
+seccion.querySelectorAll('output').forEach(o=>{
+
 o.textContent='';
+
 o.dataset.valido='no';
+
 });
+
+seccion.querySelectorAll('.detalle').forEach(d=>{
+
+d.textContent='';
+
+d.hidden=true;
+
 });
+
+});
+
+});
+
 </script>
+
 </body>
 </html>
