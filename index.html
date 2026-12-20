@@ -203,6 +203,15 @@ line-height:1.7
 opacity:.65;
 cursor:default
 }
+.leyenda{margin-top:20px;border-top:1px solid #e2ecee;padding-top:12px;font-size:13px;line-height:1.5}
+.leyenda h3{margin:0 0 10px;font-size:12px;letter-spacing:.5px}
+.leyenda .fila{display:flex;align-items:center;gap:9px;margin:7px 0}
+.marca{width:14px;height:14px;border-radius:4px;flex-shrink:0;border:1px solid #c6d8dc}
+.marca.verde{background:#d1fae5;border-color:#65a78a}
+.marca.amarillo{background:#fef3c7;border-color:#d6a94b}
+.marca.naranja{background:#ffedd5;border-color:#d99562}
+.marca.neutro{background:white}
+.detalle.neutro{background:white;border:1px solid #dce8ea}
 </style>
 
 <link rel="manifest" href="./manifest.json">
@@ -232,7 +241,7 @@ style="display:block;width:150px;max-width:100%;height:auto;margin:0 auto 18px;b
 
 <p>Calculadoras clínicas veterinarias</p>
 
-<small>Versión 1.4.0 · Prototipo profesional</small>
+<small>Versión 1.4.1 · Uso profesional</small>
 
 </header>
 
@@ -309,7 +318,7 @@ style="display:block;width:150px;max-width:100%;height:auto;margin:0 auto 18px;b
 <span class="arrow">›</span>
 </button>
 
-<h3>DOCUMENTACIÓN CIENTÍFICA</h3>
+<h3>DOCUMENTACIÓN TÉCNICA</h3>
 
 <button class="menu" onclick="location.href='./fundamento.html'">
 <span class="symbol">
@@ -319,8 +328,8 @@ style="display:block;width:150px;max-width:100%;height:auto;margin:0 auto 18px;b
 </svg>
 </span>
 <span class="info">
-<strong>Fundamento científico</strong>
-<small>Bibliografía, metodología y validación</small>
+<strong>Referencias y metodología</strong>
+<small>Fórmulas y bibliografía clínica</small>
 </span>
 <span class="arrow">›</span>
 </button>
@@ -364,11 +373,13 @@ Limpiar
 </button>
 </div>
 
-<small>
-Interpretación morfológica orientativa.
-El índice no determina malignidad por sí solo.
-El valor de 0,50 no constituye un umbral diagnóstico universal.
-</small>
+<div class="leyenda">
+<h3>REFERENCIA DE INTERPRETACIÓN</h3>
+<div class="fila"><span class="marca verde" aria-hidden="true"></span><span>&lt; 0,50 · Morfología ovalada o alargada</span></div>
+<div class="fila"><span class="marca amarillo" aria-hidden="true"></span><span>= 0,50 · Referencia morfológica</span></div>
+<div class="fila"><span class="marca naranja" aria-hidden="true"></span><span>&gt; 0,50 · Tendencia al redondeamiento</span></div>
+<small>Referencia morfológica; no constituye un criterio diagnóstico de malignidad.</small>
+</div>
 
 </section>
 
@@ -411,11 +422,13 @@ Limpiar
 </button>
 </div>
 
-<small>
-Estimación mediante modelo elipsoidal.
-Menos representativa en masas irregulares.
-Los cambios volumétricos no equivalen a una clasificación cRECIST.
-</small>
+<div class="leyenda">
+<h3>REFERENCIA DE INTERPRETACIÓN</h3>
+<div class="fila"><span class="marca verde" aria-hidden="true"></span><span>&lt; 0 % · Disminución volumétrica</span></div>
+<div class="fila"><span class="marca neutro" aria-hidden="true"></span><span>= 0 % · Sin variación</span></div>
+<div class="fila"><span class="marca naranja" aria-hidden="true"></span><span>&gt; 0 % · Aumento volumétrico</span></div>
+<small>Modelo elipsoidal; precisión limitada en masas irregulares. Independiente de cRECIST.</small>
+</div>
 
 </section>
 
@@ -450,17 +463,19 @@ Limpiar
 </button>
 </div>
 
-<small>
-Comparar la misma lesión y el mismo eje.
-Una medición de cero no confirma ausencia de enfermedad microscópica.
-No equivale a una clasificación cRECIST.
-</small>
+<div class="leyenda">
+<h3>REFERENCIA DE INTERPRETACIÓN</h3>
+<div class="fila"><span class="marca verde" aria-hidden="true"></span><span>&lt; 0 % · Disminución dimensional</span></div>
+<div class="fila"><span class="marca neutro" aria-hidden="true"></span><span>= 0 % · Sin variación</span></div>
+<div class="fila"><span class="marca naranja" aria-hidden="true"></span><span>&gt; 0 % · Aumento dimensional</span></div>
+<small>Misma lesión y eje de medición. Comparación individual, independiente de cRECIST.</small>
+</div>
 
 </section>
 
 <footer>
 VetSolutions · Uso profesional<br>
-Prototipo pendiente de validación clínica<br>
+Implementación en validación clínica<br>
 WhatsApp 0978768004
 </footer>
 
@@ -591,8 +606,7 @@ detalle(
 'd1',
 'Eje largo: '+fmt(l,2)+' mm\n'+
 'Eje corto: '+fmt(s,2)+' mm\n'+
-'Interpretación: '+interpretacion+'\n\n'+
-'Correlacionar con las demás características ecográficas y hallazgos clínicos.',
+'Interpretación: '+interpretacion,
 color
 );
 
@@ -812,7 +826,7 @@ texto+='\n\n'+el(detalleId).textContent;
 
 }
 
-texto+='\n\nResultado orientativo. Requiere interpretación profesional.';
+texto+='\n\nUso clínico profesional.';
 
 try{
 
