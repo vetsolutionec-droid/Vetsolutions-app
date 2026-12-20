@@ -1,1 +1,79 @@
-<!doctype html><html lang="es" translate="no"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><meta name="theme-color" content="#15334b"><title>VetSolutions | Gestación</title><style>*{box-sizing:border-box}body{margin:0;background:#f0f5f6;color:#15334b;font:17px system-ui}main{max-width:540px;margin:auto;padding:18px}header,section{padding:24px;border-radius:18px;margin-bottom:16px}header{background:#15334b;color:white}header img{display:block;width:150px;margin:0 auto 20px;border-radius:12px}h1{margin:0}h1 span{color:#50cfba}section{background:white}label{display:block;margin:15px 0 6px}input,select,button{width:100%;padding:13px;border:1px solid #ccd5d5;border-radius:9px;font:inherit;background:white;color:#15334b}button{background:#008c87;color:white;border:0;margin-top:18px}a{color:#008c87}small,p{line-height:1.5}output{display:block;margin-top:20px;white-space:pre-line;color:#007f7b;font-weight:bold}footer{text-align:center;color:#64777c;font-size:14px}</style></head><body><main><header><img src="1797388402860.jpg" alt="Logo VetSolutions"><h1><span>Vet</span>Solutions</h1><p>Reproducción veterinaria · Prototipo 1.2</p></header><a href="./index.html">← Volver al menú</a><section><h2>Calculadora gestacional</h2><form id="f"><label for="s">Especie y tamaño materno</label><select id="s"><option value="small">Canina pequeña (hasta 10 kg)</option><option value="medium">Canina mediana (más de 10 hasta 25 kg)</option><option value="cat">Felina</option></select><label for="m">Medición ecográfica</label><select id="m"><option value="icc">ICC — cavidad coriónica interna</option><option value="bp">DBP — diámetro biparietal</option></select><label for="d">Fecha de ecografía</label><input id="d" type="date" required><label for="x">Medición media (mm)</label><input id="x" type="number" min="0.01" step="any" required inputmode="decimal"><p id="hint"></p><button>Calcular</button><output id="r" aria-live="polite"></output></form><p><small>Estimación orientativa, no validada clínicamente en esta aplicación. No utilizar para decidir una cesárea ni confirmar madurez fetal. Las fórmulas no cubren todos los tamaños ni razas.</small></p><details><summary>Referencia científica</summary><p>Beccaglia et al. (2016). Determination of gestational time and prediction of parturition in dogs and cats: an update. <a href="https://doi.org/10.1111/rda.12782">DOI: 10.1111/rda.12782</a>.</p></details></section><footer>VetSolutions · Uso profesional · WhatsApp 0978768004</footer></main><script>const $=id=>document.getElementById(id);const models={small:{icc:[68.68,1.53],bp:[25.11,.61]},medium:{icc:[82.13,1.8],bp:[29.18,.7]},cat:{icc:[62.03,1.1],bp:[23.39,.47]}};const now=new Date();$('d').value=[now.getFullYear(),String(now.getMonth()+1).padStart(2,'0'),String(now.getDate()).padStart(2,'0')].join('-');function hint(){$('r').textContent='';$('hint').textContent=$('m').value==='icc'?'Usar en gestación temprana; promediar diámetros internos perpendiculares de varias vesículas cuando sea posible.':'Usar en segunda mitad de gestación; promediar mediciones de varios fetos cuando sea posible.'} $('f').addEventListener('input',hint);hint();$('f').addEventListener('submit',e=>{e.preventDefault();const [a,b]=models[$('s').value][$('m').value];const x=$('x').valueAsNumber;const days=(a-x)/b;const icc=$('m').value==='icc';if(!Number.isFinite(days)||x<=0||days<0||days> (icc?45:28)|| (icc&&days<25)){$('r').textContent='Medición fuera del intervalo operativo conservador del prototipo. Revisar método y etapa gestacional.';return}const date=new Date($('d').value+'T12:00:00');date.setDate(date.getDate()+Math.round(days));$('r').textContent='Días estimados hasta el parto: '+days.toLocaleString('es-EC',{maximumFractionDigits:1})+'\nFecha orientativa: '+date.toLocaleDateString('es-EC',{dateStyle:'long'})+'\nFórmula: ('+a+' − '+x+') / '+b;});</script></body></html>
+<!doctype html>
+<html lang="es" translate="no">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<meta name="theme-color" content="#15334b">
+<title>VetSolutions | Gestación</title>
+<style>
+*{box-sizing:border-box}body{margin:0;background:#f0f5f6;color:#15334b;font:17px system-ui}main{max-width:540px;margin:auto;padding:18px}header,section{padding:24px;border-radius:18px;margin-bottom:16px}header{background:#15334b;color:white}header img{display:block;width:150px;max-width:100%;margin:0 auto 20px;border-radius:12px}h1{margin:0}h1 span{color:#50cfba}section{background:white}label{display:block;margin:15px 0 6px}input,select,button,textarea{width:100%;padding:13px;border:1px solid #ccd5d5;border-radius:9px;font:inherit;background:white;color:#15334b}button{background:#008c87;color:white;border:0;margin-top:18px;cursor:pointer}button.secondary{background:#e0f2ef;color:#15334b}a{color:#008c87}small,p{line-height:1.5}output{display:block;margin-top:20px;white-space:pre-line;color:#007f7b;font-weight:bold;overflow-wrap:anywhere}.edad{font-size:30px;font-weight:bold;color:#007f7b}.aviso{background:#fff4d6;padding:14px;border-radius:12px;font-size:14px}footer{text-align:center;color:#64777c;font-size:14px}[hidden]{display:none!important}details{margin-top:18px}summary{cursor:pointer;font-weight:bold}
+</style>
+</head>
+<body><main>
+<header><img src="1797388402860.jpg" alt="Logo VetSolutions"><h1><span>Vet</span>Solutions</h1><p>Reproducción veterinaria · Versión 1.4.0</p></header>
+<a href="./index.html">← Volver al menú</a>
+<section><h2>Calculadora gestacional</h2>
+<form id="f">
+<label for="s">Especie y tamaño materno</label><select id="s"><option value="small">Canina pequeña (hasta 10 kg)</option><option value="medium">Canina mediana (más de 10 hasta 25 kg)</option><option value="cat">Felina</option></select>
+<label for="raza">Raza (opcional)</label><input id="raza">
+<label for="m">Medición ecográfica</label><select id="m"><option value="icc">ICC — cavidad coriónica interna</option><option value="bp">DBP — diámetro biparietal</option></select>
+<label for="d">Fecha de ecografía</label><input id="d" type="date" required>
+<label for="x">Medición media (mm)</label><input id="x" type="number" min="0.01" step="any" required inputmode="decimal">
+<p id="hint"></p>
+<label for="ov">Fecha de ovulación conocida (opcional)</label><input id="ov" type="date">
+<details><summary>Datos clínicos y planificación (opcionales)</summary>
+<label for="fetos">Número de fetos observados</label><input id="fetos" type="number" min="0" step="1">
+<label for="fc">Frecuencia cardíaca fetal (lpm)</label><input id="fc" type="number" min="1" step="any">
+<label for="madurez">Observaciones de madurez fetal</label><textarea id="madurez" rows="3"></textarea>
+<label for="cesarea">Fecha de cesárea programada por el profesional</label><input id="cesarea" type="date">
+<label for="real">Fecha real de parto o cesárea</label><input id="real" type="date">
+<label for="tipo">Tipo de nacimiento</label><select id="tipo"><option value="">Sin registrar</option><option>Parto espontáneo</option><option>Cesárea programada</option><option>Cesárea de urgencia</option><option>Otro</option></select>
+<label for="vivos">Crías nacidas vivas</label><input id="vivos" type="number" min="0" step="1">
+<label for="obs">Observaciones del resultado</label><textarea id="obs" rows="3"></textarea>
+</details>
+<button type="submit">Calcular</button>
+<div id="panel" hidden><p id="edad" class="edad"></p><output id="r" aria-live="polite"></output></div>
+<p id="error" role="alert" hidden></p>
+<button type="button" class="secondary" id="copy" disabled>Copiar evaluación</button>
+<button type="reset" class="secondary">Nueva evaluación</button>
+</form>
+<p class="aviso">Prototipo pendiente de validación clínica. No utilizar para decidir una cesárea ni confirmar madurez fetal. La edad derivada de una duración de referencia no equivale a una edad confirmada por ovulación. Las fórmulas no cubren todos los tamaños ni razas.</p>
+<small>Referencia del modelo original: Beccaglia et al. (2016), DOI: 10.1111/rda.12782. Coeficientes e intervalos operativos pendientes de cotejo científico.</small>
+</section><footer>VetSolutions · Uso profesional · WhatsApp 0978768004</footer></main>
+<script>
+const $=id=>document.getElementById(id);
+const models={small:{icc:[68.68,1.53],bp:[25.11,.61]},medium:{icc:[82.13,1.8],bp:[29.18,.7]},cat:{icc:[62.03,1.1],bp:[23.39,.47]}};
+const fmt=n=>n.toLocaleString('es-EC',{maximumFractionDigits:1});
+const date=s=>new Date(s+'T12:00:00Z');
+const showDate=d=>d.toLocaleDateString('es-EC',{dateStyle:'long',timeZone:'UTC'});
+const diff=(a,b)=>(date(a)-date(b))/86400000;
+let texto='';
+function today(){const n=new Date();$('d').value=[n.getFullYear(),String(n.getMonth()+1).padStart(2,'0'),String(n.getDate()).padStart(2,'0')].join('-');}
+function clearResult(){$('panel').hidden=true;$('error').hidden=true;$('copy').disabled=true;texto='';}
+function hint(){clearResult();$('hint').textContent=$('m').value==='icc'?'Usar en gestación temprana; promediar diámetros internos perpendiculares de varias vesículas cuando sea posible.':'Usar en segunda mitad de gestación; promediar mediciones de varios fetos cuando sea posible.';}
+function error(t){$('error').textContent=t;$('error').hidden=false;}
+$('f').addEventListener('input',hint);
+$('f').addEventListener('reset',()=>setTimeout(()=>{today();hint();},0));
+today();hint();
+$('f').addEventListener('submit',e=>{
+e.preventDefault();clearResult();
+const [a,b]=models[$('s').value][$('m').value];const x=$('x').valueAsNumber;const days=(a-x)/b;const icc=$('m').value==='icc';
+if(!Number.isFinite(days)||x<=0||days<0||days>(icc?45:28)||(icc&&days<25)){error('Medición fuera del intervalo operativo conservador del prototipo. Revisar método y etapa gestacional.');return;}
+const d=$('d').value,ov=$('ov').value,real=$('real').value;
+if(ov&&diff(d,ov)<0){error('La ovulación no puede ser posterior a la ecografía.');return;}
+const probable=date(d);probable.setUTCDate(probable.getUTCDate()+Math.round(days));
+const canine=$('s').value!=='cat';
+const edad=ov?diff(d,ov):canine?63-days:null;
+const titulo=edad===null?'Edad gestacional no calculada':fmt(edad)+' días de gestación';
+const lines=[ov?'Edad según fecha de ovulación introducida.':canine?'Edad estimada por referencia canina de 63 días desde ovulación (63 − días restantes).':'Sin fecha de ovulación: se informa solo el tiempo estimado hasta el parto.'];
+if(edad!==null){const entero=Math.floor(edad);lines.push('Semanas completas: '+Math.floor(entero/7)+' semanas y '+entero%7+' días (sin fracción).');}
+lines.push('Días estimados hasta el parto: '+fmt(days),'Fecha orientativa: '+showDate(probable),'Fórmula: ('+a+' − '+x+') / '+b,'Fecha de ecografía: '+showDate(date(d)),'Modelo: '+$('s').selectedOptions[0].textContent,'Medición: '+$('m').selectedOptions[0].textContent+' · '+fmt(x)+' mm');
+if(ov)lines.push('Ovulación registrada: '+showDate(date(ov)));
+for(const [id,label] of [['raza','Raza'],['fetos','Fetos observados'],['fc','Frecuencia cardíaca fetal (lpm)'],['madurez','Madurez fetal: observaciones'],['tipo','Tipo de nacimiento'],['vivos','Crías nacidas vivas'],['obs','Observaciones']]){if($(id).value.trim()!=='')lines.push(label+': '+$(id).value);}
+if($('cesarea').value)lines.push('Cesárea programada por el profesional: '+showDate(date($('cesarea').value)));
+if(real){lines.push('Nacimiento registrado: '+showDate(date(real)));const delta=(date(real)-probable)/86400000;lines.push('Diferencia respecto a fecha orientativa redondeada: '+(delta>0?'+':'')+delta+' días. No valida la predicción si hubo intervención.');}
+$('edad').textContent=titulo;$('r').textContent=lines.join('\n');$('panel').hidden=false;$('copy').disabled=false;
+texto='VetSolutions · Evaluación gestacional\n'+titulo+'\n'+lines.join('\n')+'\nPrototipo orientativo. No determina el momento de cesárea.';
+});
+$('copy').addEventListener('click',async()=>{if(!texto)return;try{await navigator.clipboard.writeText(texto);alert('Evaluación copiada');}catch(e){alert('No se pudo copiar. Seleccione el resultado manualmente.');}});
+</script></body></html>
