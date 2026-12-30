@@ -122,7 +122,7 @@ color:#536873
 <img src="1797388402860.jpg" alt="VetSolutions">
 <h1><span>Vet</span>Solutions</h1>
 <p>Oncología veterinaria</p>
-<small>Versión 1.4.1 · Uso profesional · En validación</small>
+<small>Versión 1.4.2 · Uso profesional · En validación</small>
 </header>
 
 <a href="./index.html">← Volver al menú</a>
@@ -131,7 +131,7 @@ color:#536873
 
 <h2>Respuesta terapéutica</h2>
 
-<p class="nota">Tumores sólidos caninos · Modelo basado en cRECIST v1.0. No aplicable a linfomas ni pacientes felinos.</p>
+<p class="nota">Tumores sólidos caninos · Apoyo dimensional basado en cRECIST v1.0, no validado clínicamente. La clasificación automática se limita a masas sólidas evaluadas por TC/RM sin factores de incertidumbre. Ecografía, radiografía, medición clínica y linfonodos: comparación matemática y revisión profesional. No aplicable a linfomas ni pacientes felinos.</p>
 
 <label>Identificación del paciente</label>
 <input id="paciente" placeholder="Nombre o código">
@@ -154,7 +154,7 @@ color:#536873
 <option>Seguimiento sin intervención</option>
 </select>
 
-<label>¿Se realizó cirugía entre las evaluaciones?</label>
+<label>¿Hubo intervención local sobre alguna lesión diana entre controles (cirugía, crioterapia, radioterapia u otra)?</label><select id="localInter"><option value="">Seleccionar</option><option value="no">No</option><option value="si">Sí</option><option value="duda">No confirmado</option></select><label>¿Se realizó cirugía entre las evaluaciones?</label>
 <select id="cirugia"><option value="">Seleccionar</option><option value="no">No</option><option value="si">Sí</option><option value="duda">No confirmado</option></select>
 <label>Suma prequirúrgica (mm, opcional)</label>
 <input type="number" id="prequirurgica" min="0" step="any">
@@ -197,7 +197,7 @@ Ecografía: mantener técnica, plano y operador comparables.
 
 <div id="lesiones"></div>
 
-<label>Nadir previo (mm)</label>
+<label>¿Es el primer control de esta serie?</label><select id="primer"><option value="">Seleccionar</option><option value="si">Sí</option><option value="no">No</option></select><label>Nadir previo (mm; dejar vacío en primer control)</label>
 <input type="number" id="nadir" min="0" step="any"
 placeholder="Menor suma válida registrada">
 
@@ -257,7 +257,7 @@ Nueva evaluación
 <footer>
 VetSolutions · Oncología veterinaria
 <br>
-Versión 1.4.1 · En validación clínica
+Versión 1.4.2 · En validación clínica
 </footer>
 
 </main>
@@ -395,7 +395,7 @@ const recidiva=valor("recidiva");
 const cirugia=valor("cirugia");
 const preTexto=valor("prequirurgica");
 const pre=preTexto===""?null:Number(preTexto);
-if(!cirugia || (pre!==null && (!Number.isFinite(pre)||pre<0)) || (valor("tratamiento")==="Cirugía" && cirugia==="no")){alert("Revise los datos de intervención quirúrgica.");return;}
+if(!valor("localInter") || !cirugia || (pre!==null && (!Number.isFinite(pre)||pre<0)) || (valor("tratamiento")==="Cirugía" && cirugia==="no")){alert("Revise los datos de intervención quirúrgica.");return;}
 
 const fechaInicial=valor("fechaInicial");
 const fechaActual=valor("fechaActual");
@@ -405,6 +405,7 @@ let actual=0;
 let desaparicion=true;
 let incluyeLinfonodos=false;
 let motivo="";
+const limites=[];
 
 const organos={};
 
@@ -442,19 +443,13 @@ return;
 
 }
 
-if(organo==="Otro"){
-
-alert("La agrupación de otros órganos requiere revisión manual.");
-return;
-
-}
+if(organo==="Otro") limites.push("Agrupación anatómica requiere revisión manual.");
 
 organos[organo]=(organos[organo]||0)+1;
 
 if(organos[organo]>2){
 
-alert("Revise la selección: máximo provisional de dos lesiones por órgano.");
-return;
+limites.push("Más de dos lesiones por órgano; revisión manual.");
 
 }
 
@@ -467,33 +462,9 @@ return;
 
 }
 
-if(tipo==="nodo" && a<15){
-
-alert("Revise la elegibilidad del linfonodo "+i);
-return;
-
-}
-
-if(metodo==="eco" && a<20){
-
-alert("Revise el tamaño inicial mínimo provisional de 20 mm en ecografía.");
-return;
-
-}
-
-if(metodo==="rx" && a<20){
-
-alert("Revise la elegibilidad radiográfica de la lesión "+i);
-return;
-
-}
-
-if(tipo==="masa" && a<10){
-
-alert("Revise el tamaño inicial de la lesión "+i);
-return;
-
-}
+if(tipo==="nodo") limites.push("Lesión "+i+": criterio linfonodal pendiente de validación.");
+if(metodo!=="tc" && metodo!=="rm") limites.push("Lesión "+i+": elegibilidad por modalidad no confirmada.");
+if(a<10) limites.push("Lesión "+i+": tamaño basal inferior a 10 mm.");
 
 inicial+=a;
 actual+=b;
@@ -512,9 +483,11 @@ if(b>0) desaparicion=false;
 }
 
 const campoNadir=valor("nadir");
-const nadir=Number(campoNadir);
+const primer=valor("primer");
+if(!primer || (primer==="si" && campoNadir!=="" && Number(campoNadir)!==inicial)){alert("Revise el primer control y el nadir.");return;}
+const nadir=primer==="si"?inicial:Number(campoNadir);
 
-if(campoNadir==="" ||
+if((primer!=="si" && campoNadir==="") ||
 !Number.isFinite(nadir) ||
 nadir<0 || nadir>inicial){
 
@@ -534,7 +507,10 @@ const progresion=nadir>0
 let respuesta="";
 let clase="";
 
-if(nuevas==="si" || nodiana==="progresion"){
+if(valor("localInter")!=="no" || cirugia!=="no" || comparables!=="si" || limites.length || recidiva!=="no" || respuestaPrevia!=="no" || nuevas==="duda" || nodiana==="desconocido"){
+respuesta="NE — Revisión clínica requerida"; clase="ne";
+motivo="No se emite clasificación automática: revisar comparabilidad, intervenciones, antecedentes, lesiones y elegibilidad. "+limites.join(" ");
+}else if(nuevas==="si" || nodiana==="progresion"){
 
 respuesta="PD — Enfermedad progresiva";
 clase="pd";
@@ -580,11 +556,11 @@ respuesta="CR — Respuesta completa";
 clase="cr";
 motivo="Desaparición según criterios programados.";
 
-}else if(desaparicion || variacion<=-30+EPS){
+}else if(variacion<=-30+EPS){
 
 respuesta="PR — Respuesta parcial";
 clase="pr";
-motivo="Cumple el criterio programado de respuesta parcial.";
+motivo="Disminución ≥30 % respecto al basal; categoría orientativa.";
 
 }else{
 
@@ -615,7 +591,7 @@ resultado.className="resultado "+clase;
 
 resultado.innerHTML=`
 
-<strong>${respuesta}</strong><br><br>
+<strong>Resultado orientativo: ${respuesta}</strong><br><br>
 
 ${motivo}<br><br>
 ${incluyeLinfonodos?"<small>Eje linfonodal: criterio pendiente de confirmación; revisar clasificación.</small><br><br>":""}
@@ -657,7 +633,10 @@ resultado.scrollIntoView({behavior:"smooth"});
 async function copiarEvaluacion(){
 const r=document.getElementById("resultado");
 if(r.hidden)return;
-try{await navigator.clipboard.writeText("VetSolutions 1.4.1\n"+r.innerText);alert("Resultado copiado");}catch(e){alert("Seleccione y copie el resultado manualmente.");}
+const campos=[["Paciente","paciente"],["Diagnóstico","diagnostico"],["Tratamiento","tratamiento"],["Intervención local","localInter"],["Cirugía","cirugia"],["Fecha basal","fechaInicial"],["Fecha actual","fechaActual"],["Método","metodo"],["Comparabilidad","comparables"],["Primer control","primer"],["Respuesta completa previa","respuestaPrevia"],["Recidiva","recidiva"],["Nuevas lesiones","nuevas"],["Lesiones no diana","nodiana"]];
+const datos=campos.map(([k,id])=>k+": "+(valor(id)||"Sin registrar"));
+for(let i=1;i<=Number(valor("cantidad"));i++) datos.push("Lesión "+i+": "+valor("organo"+i)+" / "+valor("local"+i)+" / "+valor("tipo"+i)+" / basal "+valor("inicial"+i)+" mm / actual "+valor("actual"+i)+" mm");
+try{await navigator.clipboard.writeText("VetSolutions 1.4.2 · Apoyo clínico\n"+datos.join("\n")+"\n\n"+r.innerText);alert("Resultado copiado");}catch(e){alert("Seleccione y copie el resultado manualmente.");}
 }
 crearLesiones();
 
